@@ -1,0 +1,46 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  transparentHeader?: boolean;
+  /** 是否为固定 Header 预留 80px（首页首屏为深色 Hero，会自行处理） */
+  headerOffset?: boolean;
+  schemas?: unknown[];
+}
+
+const {
+  title,
+  description,
+  noindex,
+  transparentHeader = false,
+  headerOffset = true,
+  schemas,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={noindex} schemas={schemas}>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand focus:shadow-lg"
+  >
+    跳到主要内容
+  </a>
+
+  <Header transparent={transparentHeader} />
+
+  <main id="main" class:list={[headerOffset && 'pt-20']}>
+    <slot />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  import { initReveal } from '../scripts/reveal';
+  initReveal();
+</script>

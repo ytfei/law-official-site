@@ -1,0 +1,70 @@
+---
+import { nav, isNavActive, legalNav } from '../../lib/nav';
+import { site } from '../../lib/site';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+
+const pathname = Astro.url.pathname;
+---
+
+<div id="mobile-nav" class="fixed inset-0 z-40 hidden lg:hidden" aria-hidden="true">
+  <div class="absolute inset-0 bg-navy/70" data-nav-close></div>
+
+  <div
+    class="absolute right-0 top-0 flex h-full w-[86vw] max-w-[360px] flex-col bg-white p-6 shadow-2xl"
+    role="dialog"
+    aria-modal="true"
+    aria-label="移动导航"
+  >
+    <div class="flex items-center justify-between">
+      <span class="text-[18px] leading-7 text-ink">菜单</span>
+      <button
+        type="button"
+        class="grid h-10 w-10 place-items-center rounded-lg text-ink"
+        aria-label="关闭菜单"
+        data-nav-close
+      >
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+
+    <nav class="mt-8 flex flex-col" aria-label="移动导航">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'border-b border-line py-3.5 text-[15px] leading-6 no-underline',
+              isNavActive(pathname, item) ? 'text-brand' : 'text-ink',
+            ]}
+            aria-current={isNavActive(pathname, item) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <Button href="/demo" class="mt-8" block>预约免费演示</Button>
+
+    <div class="mt-auto space-y-2 pt-10 text-caption text-body-soft">
+      <p class="flex items-center gap-2">
+        <Icon name="phone" size={16} class="text-brand" />
+        <a href={site.phoneHref} class="text-body-soft no-underline">{site.phone}</a>
+      </p>
+      <p class="flex items-center gap-2">
+        <Icon name="clock" size={16} class="text-brand" />
+        {site.workHours}
+      </p>
+      <div class="flex gap-4 pt-2">
+        {
+          legalNav.map((item) => (
+            <a href={item.href} class="text-muted no-underline hover:text-brand">
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

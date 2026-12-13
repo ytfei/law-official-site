@@ -1,0 +1,26 @@
+---
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+
+const items = [
+  '数据隔离部署 · 案卷独立加密存储',
+  '关键节点留痕 · 操作可回溯审计',
+  '人工可干预 · AI 结果需人工确认',
+  '权限分级管控 · 案件按角色分配',
+];
+---
+
+<Section tone="surface-alt" spacing="sm">
+  <Container>
+    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+      {
+        items.map((item) => (
+          <li class="flex items-center gap-3 text-[13px] leading-6 text-ink">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</Section>

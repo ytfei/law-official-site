@@ -1,0 +1,132 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Container from '../components/layout/Container.astro';
+import SectionHeading from '../components/layout/SectionHeading.astro';
+import LeadForm from '../components/sections/LeadForm.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site } from '../lib/site';
+import { faqSchema } from '../lib/schema';
+
+const faqs = [
+  {
+    question: '多久能上线？',
+    answer:
+      '案卷管理系统标准版约 3 个工作日完成初始化与账号开通；立案机器人需要配置法院规则与流程，通常 5 个工作日上线并试运行。',
+  },
+  {
+    question: '数据存在哪里？',
+    answer:
+      '支持独立部署与隔离存储，案卷数据按租户分开保存，访问走权限分级与操作留痕。具体部署方式在方案评估时确认。',
+  },
+  {
+    question: '能否对接我们现有的案卷系统？',
+    answer:
+      '可以。常见方式是通过文件导入导出或接口对接，具体取决于现有系统的开放能力，实施前会做一次技术确认。',
+  },
+  {
+    question: 'AI 提取错了怎么办？',
+    answer:
+      '所有提取结果都关联原件位置，需人工核对后才进入出文流程；系统保留修改记录，便于回溯与优化规则。',
+  },
+  {
+    question: '如何收费？',
+    answer:
+      '按产品与案件量评估，演示后出具方案与报价。标准产品按年订阅，定制系统按范围与排期单独报价。',
+  },
+];
+---
+
+<PageLayout
+  title="预约产品演示"
+  description="预约律智科技产品演示，覆盖案卷管理、批量立案与律所定制系统三类需求，由产品顾问一对一沟通。"
+  schemas={[faqSchema(faqs)]}
+>
+  <Section spacing="sm" class="pt-10 md:pt-12">
+    <Container>
+      <div class="mb-8 max-w-[720px] md:mb-10">
+        <p class="eyebrow text-brand">预约演示</p>
+        <h1 class="h1 mt-3 text-ink">用你的案件，跑一遍真实流程</h1>
+        <p class="body-lg mt-4 text-body-soft">
+          提交后由产品顾问一对一沟通，准备演示环境与方案评估。不做任何营销群发。
+        </p>
+      </div>
+
+      <LeadForm />
+    </Container>
+  </Section>
+
+  <Section tone="surface-alt" id="faq">
+    <Container>
+      <SectionHeading
+        eyebrow="常见问题"
+        title="预约前，你可能想知道"
+        description="没有覆盖到的问题，可以直接电话或微信问我们。"
+      />
+
+      <div class="mt-8 max-w-[820px] divide-y divide-line rounded-card border border-line bg-white">
+        {
+          faqs.map((item) => (
+            <details class="group px-6 py-4 md:px-7">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] leading-6 text-ink [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <Icon
+                  name="arrowRight"
+                  size={16}
+                  class="shrink-0 rotate-90 text-muted transition group-open:-rotate-90"
+                />
+              </summary>
+              <p class="mt-2.5 max-w-[680px] text-[13px] leading-7 text-body-soft">{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <Section>
+    <Container>
+      <div class="grid gap-8 md:grid-cols-2 md:gap-12">
+        <div>
+          <h2 class="h3 text-ink">不方便填表？直接联系我们</h2>
+          <p class="body-text mt-3 text-body-soft">
+            {site.workHours}，电话与微信同号。也可以发邮件说明需求，我们会回复方案与排期。
+          </p>
+        </div>
+
+        <ul class="grid gap-3 sm:grid-cols-2">
+          <li class="rounded-card border border-line bg-white p-5">
+            <Icon name="phone" size={20} class="text-brand" />
+            <p class="mt-3 text-[12px] leading-5 text-muted">电话 / 微信</p>
+            <a
+              href={site.phoneHref}
+              class="mt-1 block text-[14px] leading-6 text-ink no-underline hover:text-brand"
+            >
+              {site.phone}
+            </a>
+          </li>
+          <li class="rounded-card border border-line bg-white p-5">
+            <Icon name="mail" size={20} class="text-brand" />
+            <p class="mt-3 text-[12px] leading-5 text-muted">邮箱</p>
+            <a
+              href={`mailto:${site.email}`}
+              class="mt-1 block break-all text-[14px] leading-6 text-ink no-underline hover:text-brand"
+            >
+              {site.email}
+            </a>
+          </li>
+          <li class="rounded-card border border-line bg-white p-5">
+            <Icon name="clock" size={20} class="text-brand" />
+            <p class="mt-3 text-[12px] leading-5 text-muted">工作时间</p>
+            <p class="mt-1 text-[14px] leading-6 text-ink">{site.workHours}</p>
+          </li>
+          <li class="rounded-card border border-line bg-white p-5">
+            <Icon name="globe" size={20} class="text-brand" />
+            <p class="mt-3 text-[12px] leading-5 text-muted">办公地址</p>
+            <p class="mt-1 text-[14px] leading-6 text-ink">{site.address}</p>
+          </li>
+        </ul>
+      </div>
+    </Container>
+  </Section>
+</PageLayout>

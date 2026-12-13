@@ -1,0 +1,32 @@
+---
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav
+  class="flex flex-wrap items-center gap-2 text-[13px] leading-5 text-body-soft"
+  aria-label="面包屑"
+>
+  {
+    items.map((item, index) => (
+      <>
+        {index > 0 && (
+          <span class="text-line-strong" aria-hidden="true">
+            /
+          </span>
+        )}
+        {item.href ? (
+          <a href={item.href} class="text-body-soft no-underline hover:text-brand">
+            {item.label}
+          </a>
+        ) : (
+          <span class="text-ink" aria-current="page">
+            {item.label}
+          </span>
+        )}
+      </>
+    ))
+  }
+</nav>

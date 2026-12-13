@@ -1,0 +1,181 @@
+---
+import { site } from '../../lib/site';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const products = [
+  { value: 'archive', label: '律所案卷管理系统' },
+  { value: 'filing', label: '立案机器人' },
+  { value: 'custom', label: '律所系统定制开发' },
+  { value: 'all', label: '了解全部产品方案' },
+];
+---
+
+<div class="rounded-panel border border-line bg-white p-6 shadow-panel md:p-10 xl:p-12">
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-16">
+    <div>
+      <h2 class="h2 text-ink">预约产品演示</h2>
+      <p class="body-text mt-5 text-body-soft">
+        覆盖案卷管理、批量立案与律所定制系统三类需求，提交后由产品顾问一对一沟通，提供演示与方案评估。不做任何营销群发。
+      </p>
+
+      <div class="mt-8 space-y-3">
+        <p class="flex items-center gap-2 text-[13px] leading-6 text-brand">
+          <Icon name="clock" size={16} />
+          {site.workHours} · 微信同号 {site.wechat}
+        </p>
+        <p class="flex items-center gap-2 text-[13px] leading-6 text-body-soft">
+          <Icon name="phone" size={16} class="text-brand" />
+          <a href={site.phoneHref} class="text-body-soft no-underline hover:text-brand">
+            {site.phone}
+          </a>
+        </p>
+        <p class="micro text-muted">信息仅用于本次产品沟通，不对外共享。</p>
+      </div>
+    </div>
+
+    <form id="lead-form" novalidate>
+      <div class="grid gap-6 md:grid-cols-[236px_minmax(0,1fr)]">
+        <div>
+          <label class="field-label" for="lead-name">
+            您的称呼 <span class="text-brand">*</span>
+          </label>
+          <input
+            id="lead-name"
+            name="name"
+            type="text"
+            class="field-input"
+            autocomplete="name"
+            placeholder="请输入您的姓名或称呼"
+            required
+            aria-describedby="lead-name-error"
+          />
+          <p id="lead-name-error" class="field-error" hidden></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="lead-org">
+            律所 / 机构名称 <span class="text-brand">*</span>
+          </label>
+          <input
+            id="lead-org"
+            name="org"
+            type="text"
+            class="field-input"
+            autocomplete="organization"
+            placeholder="请输入所在律所或企业法务名称"
+            required
+            aria-describedby="lead-org-error"
+          />
+          <p id="lead-org-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="field-label" for="lead-phone">
+            联系电话 / 微信 <span class="text-brand">*</span>
+          </label>
+          <input
+            id="lead-phone"
+            name="phone"
+            type="tel"
+            class="field-input"
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="请输入手机号码（用于安排一对一演示）"
+            required
+            aria-describedby="lead-phone-error"
+          />
+          <p id="lead-phone-error" class="field-error" hidden></p>
+        </div>
+
+        <fieldset class="md:col-span-2">
+          <legend class="field-label">
+            感兴趣的产品 / 服务 <span class="text-brand">*</span>
+          </legend>
+          <div class="flex flex-wrap gap-x-6 gap-y-2.5">
+            {
+              products.map((item) => (
+                <label class="flex cursor-pointer items-center gap-2 text-[13px] leading-5 text-body">
+                  <input
+                    type="radio"
+                    name="product"
+                    value={item.value}
+                    class="h-[18px] w-[18px] cursor-pointer accent-[#2563eb]"
+                  />
+                  {item.label}
+                </label>
+              ))
+            }
+          </div>
+          <p id="lead-product-error" class="field-error" hidden></p>
+        </fieldset>
+
+        <div class="md:col-span-2">
+          <label class="field-label" for="lead-note">需求描述</label>
+          <textarea
+            id="lead-note"
+            name="note"
+            class="field-textarea"
+            maxlength="300"
+            placeholder="如：月均批量案件量、主要案由、期望对接的法院立案地区"></textarea>
+        </div>
+
+        <div class="md:col-span-2">
+          <label
+            class="flex cursor-pointer items-start gap-2.5 text-[12px] leading-[20px] text-body-soft"
+          >
+            <input
+              id="lead-consent"
+              name="consent"
+              type="checkbox"
+              class="mt-0.5 h-4 w-4 cursor-pointer accent-[#2563eb]"
+              required
+              aria-describedby="lead-consent-error"
+            />
+            <span>
+              我已阅读并同意
+              <a href="/legal/privacy" class="text-brand underline underline-offset-2"
+                >《隐私政策》</a
+              >，允许律智科技就本次咨询与我联系
+            </span>
+          </label>
+          <p id="lead-consent-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <Button type="submit" size="lg" class="w-full sm:w-[200px]"> 提交预约 </Button>
+          <p class="micro text-muted">我们将在 1 个工作日内与您联系</p>
+        </div>
+      </div>
+
+      <div
+        id="lead-status"
+        role="status"
+        aria-live="polite"
+        class="mt-6 rounded-xl border border-brand/20 bg-brand-soft px-4 py-4"
+        hidden
+      >
+        <p id="lead-status-title" class="text-[13px] leading-6 font-medium text-ink">
+          表单暂未接入在线提交
+        </p>
+        <p class="mt-1 text-[13px] leading-6 text-body-soft">
+          当前为演示环境，信息不会被发送。请直接联系我们完成预约：
+        </p>
+        <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px] leading-6">
+          <a href={site.phoneHref} class="text-brand">电话 {site.phone}</a>
+          <span class="text-body-soft">微信 {site.wechat}</span>
+        </p>
+      </div>
+
+      <div class="hidden" aria-hidden="true">
+        <label for="lead-hp">请勿填写</label>
+        <input id="lead-hp" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  import { initLeadForm } from '../../scripts/lead-form';
+  initLeadForm();
+</script>

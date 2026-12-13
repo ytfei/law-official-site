@@ -1,0 +1,189 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Section from '../components/layout/Section.astro';
+import Container from '../components/layout/Container.astro';
+import SectionHeading from '../components/layout/SectionHeading.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const stats = [
+  { value: site.stats[0].value, label: '服务律所团队' },
+  { value: site.stats[1].value, label: '覆盖省市立案规则' },
+  { value: '2', label: '已上线核心产品' },
+];
+
+const teams = [
+  {
+    icon: 'scale',
+    title: '法律业务研究',
+    desc: '长期跟踪诉讼流程与法院规则，把业务约束写进产品逻辑。',
+  },
+  {
+    icon: 'sparkles',
+    title: '大模型与 Agent',
+    desc: '围绕法律任务设计提示、工具与校验，控制幻觉与越权操作。',
+  },
+  {
+    icon: 'bolt',
+    title: 'RPA 工程',
+    desc: '处理跨系统、跨页面的重复操作，保证流程稳定可回滚。',
+  },
+  {
+    icon: 'users',
+    title: '交付与培训',
+    desc: '从初始化配置到线上培训，陪律所把流程真正跑起来。',
+  },
+];
+
+const principles = [
+  {
+    title: '先跑通一个真实流程',
+    desc: '不从大而全的平台开始，先用一批真实案件验证价值。',
+  },
+  {
+    title: '人工确认优先于全自动',
+    desc: 'AI 给出结果，关键节点由律师确认，责任边界清晰。',
+  },
+  {
+    title: '数据不出律所边界',
+    desc: '隔离部署、权限分级、操作留痕，是产品默认配置。',
+  },
+];
+---
+
+<PageLayout
+  title="关于团队"
+  description="律智科技是一支懂律师业务的研发团队，把法律业务规则写进产品，而不是把通用工具卖给律师。"
+  schemas={[
+    breadcrumbSchema([
+      { name: '首页', path: '/' },
+      { name: '关于团队', path: '/about' },
+    ]),
+  ]}
+>
+  <PageHero
+    eyebrow="关于团队"
+    title="一支懂律师业务的研发团队"
+    description="我们长期服务律所，把法律业务规则写进产品，而不是把通用工具卖给律师。"
+  />
+
+  <Section>
+    <Container>
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-16">
+        <div>
+          <h2 class="h3 text-ink">我们是谁</h2>
+          <p class="body-lg mt-5 text-body-soft">
+            律智科技专注律师服务场景，团队由法律业务研究、大模型工程、RPA
+            与交付角色组成。我们不做通用办公工具，而是把「案卷怎么归档、文书怎么出、立案怎么提交」这些具体动作拆解成可执行的系统流程。
+          </p>
+          <p class="body-lg mt-4 text-body-soft">
+            产品上线前会先在真实案件中试跑，确认提取准确率、人工核对成本与异常处理路径，再交付给律所使用。
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-3 gap-4 self-start rounded-card border border-line bg-surface p-6"
+        >
+          {
+            stats.map((stat) => (
+              <div>
+                <p class="text-[26px] leading-8 text-brand [font-variant-numeric:tabular-nums]">
+                  {stat.value}
+                </p>
+                <p class="mt-1 text-[12px] leading-5 text-body-soft">{stat.label}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <Section tone="surface-alt">
+    <Container>
+      <SectionHeading eyebrow="能力构成" title="业务、模型、工程、交付，四件事都要有人负责" />
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          teams.map((team) => (
+            <article class="card flex flex-col p-6">
+              <span class="icon-tile h-12 w-12 rounded-tile">
+                <Icon name={team.icon} size={22} />
+              </span>
+              <h3 class="h5 mt-5 text-ink">{team.title}</h3>
+              <p class="body-sm mt-2.5 text-body-soft">{team.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <Section>
+    <Container>
+      <SectionHeading
+        eyebrow="工作方式"
+        title="三条不妥协的原则"
+        description="它们决定了我们做什么，也决定了我们不做什么。"
+      />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          principles.map((item, index) => (
+            <div class="rounded-card border border-line bg-white p-7">
+              <span class="text-[26px] leading-8 text-brand [font-variant-numeric:tabular-nums]">
+                0{index + 1}
+              </span>
+              <h3 class="h5 mt-4 text-ink">{item.title}</h3>
+              <p class="body-sm mt-2.5 text-body-soft">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <Section tone="surface-alt" spacing="sm">
+    <Container>
+      <div class="rounded-panel border border-line bg-white p-7 shadow-panel md:p-10">
+        <div class="grid gap-8 md:grid-cols-2 md:gap-12">
+          <div>
+            <h2 class="h3 text-ink">联系我们</h2>
+            <p class="body-text mt-3 text-body-soft">
+              想了解产品、定制方案或合作方式，可以直接电话或微信沟通。
+            </p>
+            <div class="mt-6">
+              <Button href="/demo" size="lg">预约产品演示</Button>
+            </div>
+          </div>
+
+          <ul class="space-y-3.5">
+            <li class="flex items-start gap-3 text-[13px] leading-6 text-body">
+              <Icon name="phone" size={18} class="mt-0.5 shrink-0 text-brand" />
+              <a href={site.phoneHref} class="text-body no-underline hover:text-brand"
+                >{site.phone}</a
+              >
+            </li>
+            <li class="flex items-start gap-3 text-[13px] leading-6 text-body">
+              <Icon name="mail" size={18} class="mt-0.5 shrink-0 text-brand" />
+              <a href={`mailto:${site.email}`} class="text-body no-underline hover:text-brand"
+                >{site.email}</a
+              >
+            </li>
+            <li class="flex items-start gap-3 text-[13px] leading-6 text-body">
+              <Icon name="clock" size={18} class="mt-0.5 shrink-0 text-brand" />
+              {site.workHours}
+            </li>
+            <li class="flex items-start gap-3 text-[13px] leading-6 text-body">
+              <Icon name="globe" size={18} class="mt-0.5 shrink-0 text-brand" />
+              {site.address}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</PageLayout>

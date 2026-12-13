@@ -1,0 +1,28 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'light' | 'surface' | 'surface-alt' | 'dark';
+  spacing?: 'none' | 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { id, tone = 'light', spacing = 'md', class: className = '' } = Astro.props;
+
+const tones = {
+  light: 'bg-white',
+  surface: 'bg-surface',
+  'surface-alt': 'bg-surface-alt',
+  dark: 'bg-navy text-white',
+};
+
+const spacings = {
+  none: '',
+  sm: 'py-12 md:py-14',
+  md: 'py-12 md:py-16 xl:py-24',
+  lg: 'py-16 md:py-20 xl:py-28',
+};
+---
+
+<section id={id} data-reveal class:list={[tones[tone], spacings[spacing], className]}>
+  <slot />
+</section>

@@ -1,0 +1,242 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Section from '../components/layout/Section.astro';
+import Container from '../components/layout/Container.astro';
+import SectionHeading from '../components/layout/SectionHeading.astro';
+import CtaBanner from '../components/sections/CtaBanner.astro';
+import Icon from '../components/ui/Icon.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema } from '../lib/schema';
+
+const capabilities = [
+  {
+    icon: 'file',
+    title: '要素抽取',
+    desc: '从起诉状、合同、证据中识别人物、金额、时间与管辖信息。',
+    tag: '案卷系统',
+  },
+  {
+    icon: 'target',
+    title: '案情分析',
+    desc: '梳理争议焦点与证据链，输出可复核的分析摘要。',
+    tag: '立案机器人',
+  },
+  {
+    icon: 'scale',
+    title: '规则校验',
+    desc: '按法院与案由规则检查必填项、格式与管辖条件。',
+    tag: '两款产品',
+  },
+  {
+    icon: 'shield',
+    title: '驳回诊断',
+    desc: '解析驳回原因，定位缺失材料并生成补正建议。',
+    tag: '立案机器人',
+  },
+  {
+    icon: 'layers',
+    title: '文书生成',
+    desc: '套用律所模板，把核对后的数据填入标准诉讼文书。',
+    tag: '案卷系统',
+  },
+  {
+    icon: 'route',
+    title: '状态巡检',
+    desc: '定时同步法院立案进度，把变化转为待办提醒。',
+    tag: '立案机器人',
+  },
+];
+
+const flow = ['案卷输入', '要素结构化', 'Skills 编排', '人工确认', '系统执行', '结果回传'];
+
+const layers = [
+  {
+    name: '接入层',
+    desc: '律所现有系统与文件入口',
+    tags: ['案卷上传', '模板导入', '账号权限', '消息通知'],
+  },
+  {
+    name: '能力层',
+    desc: '可复用的 AI 与自动化能力',
+    tags: ['要素抽取', '案情分析', '规则校验', '文书生成'],
+  },
+  {
+    name: '业务层',
+    desc: '按律所流程编排的任务',
+    tags: ['建案归档', '批量出文', '批量立案', '状态巡检'],
+  },
+  {
+    name: '数据层',
+    desc: '隔离存储与审计留痕',
+    tags: ['案件数据', '操作日志', '审计记录'],
+  },
+];
+
+const security = [
+  {
+    icon: 'lock',
+    title: '数据隔离部署',
+    desc: '案卷按租户独立存储，密钥与访问策略分离管理。',
+  },
+  {
+    icon: 'shield',
+    title: '加密存储与传输',
+    desc: '静态数据加密保存，传输全程使用 HTTPS。',
+  },
+  {
+    icon: 'file',
+    title: '操作审计留痕',
+    desc: '关键节点记录操作人、时间与结果，可回溯。',
+  },
+  {
+    icon: 'users',
+    title: '权限分级管控',
+    desc: '按角色分配案件与功能权限，最小化可见范围。',
+  },
+];
+---
+
+<PageLayout
+  title="技术与 AI 能力"
+  description="大模型负责推理，Agent Skills 负责执行，RPA 负责跨系统操作，人工负责最终确认。了解律智科技如何让 AI 真正执行法律任务。"
+  schemas={[
+    breadcrumbSchema([
+      { name: '首页', path: '/' },
+      { name: '技术与 AI 能力', path: '/technology' },
+    ]),
+  ]}
+>
+  <PageHero
+    eyebrow="技术与 AI 能力"
+    title="让 AI 真正执行法律任务，而不止于问答"
+    description="大模型负责推理，Agent Skills 负责执行，RPA 负责跨系统操作，人工负责最终确认。"
+  />
+
+  <!-- T2 能力矩阵 -->
+  <Section>
+    <Container>
+      <SectionHeading
+        eyebrow="能力矩阵"
+        title="每一项能力，都对应一个业务动作"
+        description="不堆技术名词。能力以律师与文员可理解的方式描述，并标明适用产品。"
+      />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {
+          capabilities.map((item) => (
+            <article class="card flex flex-col p-6 md:p-7">
+              <div class="flex items-start justify-between gap-4">
+                <span class="icon-tile h-12 w-12 rounded-tile">
+                  <Icon name={item.icon} size={22} />
+                </span>
+                <Badge tone="neutral">{item.tag}</Badge>
+              </div>
+              <h3 class="h5 mt-5 text-ink">{item.title}</h3>
+              <p class="body-sm mt-2.5 text-body-soft">{item.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- T3 工作方式 -->
+  <Section tone="surface-alt">
+    <Container>
+      <SectionHeading
+        eyebrow="工作方式"
+        title="一条可审计的任务链"
+        description="从案卷进来到结果回传，每一步都有明确的输入、执行者与确认人。"
+      />
+
+      <ol class="mt-10 grid gap-4 md:grid-cols-3 xl:grid-cols-6 xl:gap-3">
+        {
+          flow.map((step, index) => (
+            <li class="relative rounded-xl border border-line bg-white px-4 py-4">
+              <span class="micro text-brand [font-variant-numeric:tabular-nums]">0{index + 1}</span>
+              <p class="mt-1 text-[14px] leading-6 text-ink">{step}</p>
+              {index < flow.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  class="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-line-strong xl:block"
+                >
+                  <Icon name="arrowRight" size={16} />
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <!-- T4 架构分层 -->
+  <Section>
+    <Container>
+      <SectionHeading
+        eyebrow="架构分层"
+        title="能力可复用，流程可配置"
+        description="底层能力不绑定单个产品，新业务可以按层复用与组合。"
+      />
+
+      <div class="mt-10 space-y-3">
+        {
+          layers.map((layer) => (
+            <div class="rounded-card border border-line bg-white p-5 md:p-6">
+              <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                <div class="md:w-[240px]">
+                  <p class="text-[15px] leading-6 text-ink">{layer.name}</p>
+                  <p class="text-[12px] leading-5 text-muted">{layer.desc}</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  {layer.tags.map((tag) => (
+                    <span class="rounded-lg bg-surface px-3 py-1.5 text-[12px] leading-5 text-body-soft">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- T5 安全与合规 -->
+  <Section tone="surface-alt">
+    <Container>
+      <SectionHeading
+        eyebrow="安全与合规"
+        title="在律所可接受的环境中运行"
+        description="技术能力必须服从数据边界与人工责任，这是产品设计的前提。"
+      />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          security.map((item) => (
+            <div class="flex gap-4 rounded-card border border-line bg-white p-6">
+              <span class="icon-tile h-11 w-11 shrink-0 rounded-tile">
+                <Icon name={item.icon} size={20} />
+              </span>
+              <div>
+                <h3 class="text-[15px] leading-6 text-ink">{item.title}</h3>
+                <p class="mt-1.5 text-[13px] leading-6 text-body-soft">{item.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBanner
+    title="想看具体怎么跑通？用你的案件做一次演示"
+    description="带上 5–10 份真实卷宗，我们现场完成提取、出文与立案流程演示。"
+    label="预约产品演示"
+    href="/demo"
+    secondaryLabel="查看核心产品"
+    secondaryHref="/products"
+  />
+</PageLayout>

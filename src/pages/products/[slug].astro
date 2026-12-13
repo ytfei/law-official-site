@@ -1,0 +1,186 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Section from '../../components/layout/Section.astro';
+import Container from '../../components/layout/Container.astro';
+import Button from '../../components/ui/Button.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import CaseWorkbench from '../../components/mock/CaseWorkbench.astro';
+import FilingBoard from '../../components/mock/FilingBoard.astro';
+import { breadcrumbSchema, softwareApplicationSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const meta = p.seo;
+
+const schemas = [
+  breadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '核心产品', path: '/products' },
+    { name: p.name, path: `/products/${p.slug}` },
+  ]),
+  softwareApplicationSchema({
+    name: p.name,
+    description: p.summary,
+    slug: p.slug,
+  }),
+];
+---
+
+<PageLayout
+  title={meta?.title ?? p.name}
+  description={meta?.description ?? p.summary}
+  schemas={schemas}
+>
+  <!-- P1 Hero -->
+  <section class="bg-surface-alt pb-14 pt-8 md:pb-20 md:pt-10">
+    <Container>
+      <Breadcrumb
+        items={[
+          { label: '首页', href: '/' },
+          { label: '核心产品', href: '/products' },
+          { label: p.name },
+        ]}
+      />
+
+      <div
+        class="mt-8 grid items-center gap-10 xl:grid-cols-[minmax(0,600px)_minmax(0,548px)] xl:justify-between xl:gap-8"
+      >
+        <div>
+          <p class="eyebrow mt-1 text-brand">{p.hero.eyebrow}</p>
+          <h1 class="h1 mt-4 text-ink">{p.hero.title}</h1>
+          <p class="h5 mt-4 text-navy">{p.hero.subtitle}</p>
+          <p class="body-text mt-5 max-w-[600px] text-body-soft">{p.hero.description}</p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href={p.hero.primaryCta.href} size="lg" class="w-full sm:w-[180px]">
+              {p.hero.primaryCta.label}
+            </Button>
+            <Button
+              href={p.hero.secondaryCta.href}
+              variant="secondary"
+              size="lg"
+              class="w-full sm:w-[168px]"
+            >
+              {p.hero.secondaryCta.label}
+            </Button>
+          </div>
+        </div>
+
+        <div class="max-w-[548px]">
+          {p.mock === 'filing-board' ? <FilingBoard /> : <CaseWorkbench />}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- P2 常见困扰与系统解法 -->
+  <Section>
+    <Container>
+      <h2 class="h3 text-ink">常见困扰与系统解法</h2>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2 md:gap-10">
+        <div class="rounded-card border border-line bg-surface p-7 md:p-8">
+          <h3 class="text-[16px] leading-6 text-body-soft">{p.pains.before.title}</h3>
+          <ul class="mt-5 space-y-2.5">
+            {
+              p.pains.before.items.map((item) => (
+                <li class="flex gap-2.5 text-[13px] leading-7 text-body-soft">
+                  <span
+                    class="mt-[13px] h-1 w-1 shrink-0 rounded-full bg-placeholder"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-card border border-brand/10 bg-white p-7 shadow-card md:p-8">
+          <h3 class="text-[16px] leading-6 text-brand">{p.pains.after.title}</h3>
+          <ul class="mt-5 space-y-2.5">
+            {
+              p.pains.after.items.map((item) => (
+                <li class="flex gap-2.5 text-[13px] leading-7 text-body">
+                  <span
+                    class="mt-[13px] h-1 w-1 shrink-0 rounded-full bg-brand"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- P3 核心功能拆解 -->
+  <Section class="border-t border-line">
+    <Container>
+      <h2 class="h3 text-ink">核心功能拆解</h2>
+
+      <ol class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+        {
+          p.features.map((feature, index) => (
+            <li class="flex gap-4">
+              <span class="text-[26px] leading-8 text-brand/80 [font-variant-numeric:tabular-nums]">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-[17px] leading-7 text-ink">{feature.title}</h3>
+                <p class="mt-1.5 text-[13px] leading-[26px] text-body-soft">
+                  {feature.description}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <!-- P4 交付与部署 -->
+  <Section tone="surface-alt" spacing="sm">
+    <Container>
+      <h2 class="text-[20px] leading-[30px] text-ink">交付与部署</h2>
+      <div class="mt-6 grid gap-8 md:grid-cols-3 md:gap-10">
+        {
+          p.delivery.map((item) => (
+            <div>
+              <p class="text-[13px] leading-7 text-ink">{item.title}</p>
+              <p class="mt-1 text-[13px] leading-7 text-body-soft">{item.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- P5 结尾 CTA -->
+  <Section>
+    <Container>
+      <div class="rounded-panel border border-line bg-white p-7 shadow-panel md:p-10 xl:p-12">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-[600px]">
+            <h2 class="h3 text-ink">{p.finalCta.title}</h2>
+            <p class="body-text mt-2.5 text-body-soft">{p.finalCta.description}</p>
+          </div>
+          <Button href={p.finalCta.href} size="lg" class="shrink-0 md:w-[200px]">
+            {p.finalCta.label}
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</PageLayout>

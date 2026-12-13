@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Container from '../components/layout/Container.astro';
+import Hero from '../components/sections/Hero.astro';
+import ProductMatrix from '../components/sections/ProductMatrix.astro';
+import Workflow from '../components/sections/Workflow.astro';
+import CapabilityGrid from '../components/sections/CapabilityGrid.astro';
+import CaseSpotlight from '../components/sections/CaseSpotlight.astro';
+import ComplianceStrip from '../components/sections/ComplianceStrip.astro';
+import LeadForm from '../components/sections/LeadForm.astro';
+import { organizationSchema } from '../lib/schema';
+import { site } from '../lib/site';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const caseEntry = (await getCollection('cases')).find((entry) => !entry.data.draft);
+---
+
+<PageLayout
+  title="律智科技 · 用 AI 与自动化智能体重塑律所案件管理与批量诉讼效率"
+  description={site.description}
+  transparentHeader
+  headerOffset={false}
+  schemas={[organizationSchema()]}
+>
+  <Hero />
+
+  <ProductMatrix products={products} />
+
+  <Workflow />
+
+  <CapabilityGrid />
+
+  <CaseSpotlight entry={caseEntry} />
+
+  <ComplianceStrip />
+
+  <Section>
+    <Container>
+      <LeadForm />
+    </Container>
+  </Section>
+</PageLayout>

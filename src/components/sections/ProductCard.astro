@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const p = product.data;
+const detailHref = `/products/${p.slug}`;
+---
+
+<article class="card card-hover flex h-full flex-col p-6 md:p-8">
+  <div class="flex items-start justify-between gap-4">
+    <span class="icon-tile">
+      <Icon name={p.icon} size={26} />
+    </span>
+    <Badge>{p.category}</Badge>
+  </div>
+
+  <h3 class="h4 mt-6 text-ink">{p.name}</h3>
+
+  <p class="body-text mt-3 text-body-soft">{p.summary}</p>
+  <p class="mt-1 caption text-muted">适用对象：{p.audience}</p>
+
+  <ul class="mt-5 space-y-1.5 border-t border-line pt-5">
+    {
+      p.bullets.map((item) => (
+        <li class="flex gap-2 text-[13px] leading-[28px] text-body">
+          <span class="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
+    <Button href={detailHref} class="flex-1">
+      了解详情
+      <Icon name="arrowRight" size={16} />
+    </Button>
+    <Button href="/demo" variant="secondary" class="flex-1">
+      {p.mock === 'filing-board' ? '预约演示' : '申请试用'}
+    </Button>
+  </div>
+</article>

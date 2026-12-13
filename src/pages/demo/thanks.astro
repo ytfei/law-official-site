@@ -1,0 +1,30 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Container from '../../components/layout/Container.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<PageLayout title="已收到您的预约" description="我们会在 1 个工作日内与您联系。" noindex>
+  <section class="py-20 md:py-28">
+    <Container>
+      <div
+        class="mx-auto max-w-[560px] rounded-panel border border-line bg-white p-8 text-center shadow-panel md:p-12"
+      >
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-soft">
+          <Icon name="check" size={26} class="text-brand" />
+        </span>
+
+        <h1 class="h2 mt-6 text-ink">已收到，我们会在 1 个工作日内联系你</h1>
+        <p class="body-text mt-4 text-body-soft">
+          产品顾问会根据你提交的产品意向准备演示环境。如需补充材料，可直接回复电话或微信。
+        </p>
+
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button href="/">返回首页</Button>
+          <Button href="/products" variant="secondary">查看核心产品</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</PageLayout>

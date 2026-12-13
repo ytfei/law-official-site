@@ -1,0 +1,24 @@
+---
+interface Props {
+  tone?: 'brand' | 'dark' | 'neutral';
+  class?: string;
+}
+
+const { tone = 'brand', class: className = '' } = Astro.props;
+
+const tones = {
+  brand: 'bg-brand-soft text-brand',
+  dark: 'bg-white/10 text-on-dark-accent',
+  neutral: 'bg-surface text-body-soft',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex h-6 items-center rounded-full px-3 text-xs leading-5',
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
+import Section from '../../components/layout/Section.astro';
+import Container from '../../components/layout/Container.astro';
+import SectionHeading from '../../components/layout/SectionHeading.astro';
+import CtaBanner from '../../components/sections/CtaBanner.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const cases = (await getCollection('cases'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const steps = [
+  { no: '01', title: '需求梳理', desc: '和业务负责人梳理现有流程、角色与数据边界。' },
+  { no: '02', title: '方案与排期', desc: '给出系统边界、模块划分与上线排期评估。' },
+  { no: '03', title: '原型确认', desc: '先做关键页面原型，确认操作路径后再开发。' },
+  { no: '04', title: '开发交付', desc: '分阶段交付并培训，上线后持续迭代。' },
+];
+---
+
+<PageLayout
+  title="定制案例"
+  description="从需求梳理、架构设计到落地交付，一站式承接律所创新业务模式。查看律智科技的律所定制系统案例。"
+  schemas={[
+    breadcrumbSchema([
+      { name: '首页', path: '/' },
+      { name: '定制案例', path: '/cases' },
+    ]),
+  ]}
+>
+  <PageHero
+    eyebrow="定制开发与行业案例"
+    title="为律所定制专属业务系统"
+    description="从需求梳理、架构设计到落地交付，一站式承接律所创新业务模式。"
+  />
+
+  <Section>
+    <Container>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {
+          cases.map((entry) => {
+            const c = entry.data;
+            return (
+              <article class="card card-hover flex h-full flex-col p-7 md:p-8">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex h-6 items-center rounded-full bg-brand-soft px-3 text-xs leading-5 text-brand">
+                    {c.scene}
+                  </span>
+                  <span class="caption text-muted">{c.client}</span>
+                </div>
+
+                <h2 class="h4 mt-5 text-ink">{c.title}</h2>
+                <p class="body-text mt-3 text-body-soft">{c.summary}</p>
+
+                <ul class="mt-6 space-y-2 border-t border-line pt-5">
+                  {c.highlights.map((item, index) => (
+                    <li class="flex items-baseline gap-2.5 text-[13px] leading-6 text-body">
+                      <span class="text-[11px] text-brand [font-variant-numeric:tabular-nums]">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={`/cases/${c.slug}`}
+                  class="mt-auto inline-flex items-center gap-1.5 pt-6 text-[13px] leading-5 text-brand no-underline hover:underline"
+                >
+                  查看案例
+                  <Icon name="arrowRight" size={14} />
+                </a>
+              </article>
+            );
+          })
+        }
+
+        {
+          cases.length % 2 === 1 && (
+            <article class="flex min-h-[280px] flex-col justify-center rounded-card border border-dashed border-line-strong bg-surface p-7 md:p-8">
+              <p class="text-[12px] leading-5 text-muted">更多案例整理中</p>
+              <h2 class="h4 mt-3 text-ink">部分项目受保密协议限制</h2>
+              <p class="body-text mt-3 max-w-[420px] text-body-soft">
+                不便公开展示的定制项目，可以在沟通时介绍同类场景与实现方式。
+              </p>
+              <a
+                href="/demo?intent=custom"
+                class="mt-6 inline-flex w-fit items-center gap-1.5 text-[13px] leading-5 text-brand no-underline hover:underline"
+              >
+                了解同类项目
+                <Icon name="arrowRight" size={14} />
+              </a>
+            </article>
+          )
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <Section tone="surface-alt">
+    <Container>
+      <SectionHeading
+        eyebrow="合作流程"
+        title="从一个真实流程开始，而不是一份大而全的方案"
+        description="先跑通最痛的一环，验证效果后再扩展到其他模块。"
+      />
+
+      <ol class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          steps.map((step) => (
+            <li class="card flex flex-col p-6">
+              <span class="text-[26px] leading-[30px] text-brand [font-variant-numeric:tabular-nums]">
+                {step.no}
+              </span>
+              <h3 class="h5 mt-4 text-ink">{step.title}</h3>
+              <p class="body-sm mt-2.5 text-body-soft">{step.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <CtaBanner
+    title="有专属律所业务系统定制需求？"
+    description="技术顾问将在 1 个工作日内给出可行方案与排期评估。"
+    label="联系技术顾问"
+    href="/demo?intent=custom"
+    secondaryLabel="查看核心产品"
+    secondaryHref="/products"
+  />
+</PageLayout>

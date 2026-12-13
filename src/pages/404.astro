@@ -1,0 +1,49 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Container from '../components/layout/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+
+const links = [
+  { label: '核心产品', href: '/products', desc: '案卷管理系统与立案机器人' },
+  { label: '技术与 AI 能力', href: '/technology', desc: 'AI 如何执行法律任务' },
+  { label: '预约产品演示', href: '/demo', desc: '用真实案件跑一遍流程' },
+];
+---
+
+<PageLayout title="页面走丢了" description="你访问的页面不存在，返回首页或查看核心产品。" noindex>
+  <section class="py-20 md:py-28">
+    <Container>
+      <div class="mx-auto max-w-[620px] text-center">
+        <p
+          class="text-[88px] leading-none text-brand/70 [font-variant-numeric:tabular-nums] md:text-[120px]"
+        >
+          404
+        </p>
+        <h1 class="h2 mt-4 text-ink">页面走丢了</h1>
+        <p class="body-text mt-4 text-body-soft">
+          这个地址可能已经调整，或者链接有误。你可以返回首页，或直接看看我们的产品。
+        </p>
+
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button href="/">返回首页</Button>
+          <Button href="/demo" variant="secondary">预约产品演示</Button>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-14 grid max-w-[880px] gap-4 md:grid-cols-3">
+        {
+          links.map((link) => (
+            <a href={link.href} class="card card-hover group flex flex-col p-5 no-underline">
+              <span class="flex items-center justify-between text-[14px] leading-6 text-ink">
+                {link.label}
+                <Icon name="arrowRight" size={16} class="text-brand" />
+              </span>
+              <span class="mt-1.5 text-[12px] leading-5 text-muted">{link.desc}</span>
+            </a>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+</PageLayout>

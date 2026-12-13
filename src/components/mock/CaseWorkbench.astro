@@ -1,0 +1,57 @@
+---
+interface Props {
+  variant?: 'full' | 'compact';
+}
+const { variant = 'full' } = Astro.props;
+
+const rows = [
+  {
+    title: '示例案号 A-001',
+    desc: '买卖合同纠纷 · 已提取 12 项要素 · 原文已核对',
+  },
+  {
+    title: '示例案号 A-002',
+    desc: '金融借款合同纠纷 · 已生成起诉书 · 待提交',
+  },
+  {
+    title: '示例案号 A-003',
+    desc: '劳动争议 · 要素核对中 · 2 项待确认',
+  },
+];
+---
+
+<div class="relative">
+  <div class="rounded-card border border-line bg-white p-6 shadow-card md:p-7">
+    <div class="flex items-center justify-between gap-4">
+      <p class="text-[14px] leading-[22px] text-ink">案卷智能工作台</p>
+      <span class="text-[11px] leading-[22px] text-brand">AI 运行中</span>
+    </div>
+
+    <div class="mt-4 h-px w-full bg-line"></div>
+
+    <div class="mt-4 space-y-3">
+      {
+        rows.map((row) => (
+          <div class="rounded-xl bg-surface px-4 py-3">
+            <p class="text-[13px] leading-6 text-body-soft">{row.title}</p>
+            <p class="text-[12px] leading-5 text-brand">{row.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-4 text-[13px] leading-5 text-brand">批量文书生成 128 份 · 完成率 100%</p>
+  </div>
+
+  {
+    variant === 'full' && (
+      <div class="mt-4 rounded-tile border border-line bg-white px-4 py-3 shadow-float xl:absolute xl:-bottom-8 xl:-right-6 xl:mt-0 xl:w-[270px]">
+        <p class="text-[13px] leading-[22px] text-body-soft">
+          立案机器人 · 巡检中
+          <br />
+          下次同步 09:30 · 无异常
+        </p>
+      </div>
+    )
+  }
+</div>

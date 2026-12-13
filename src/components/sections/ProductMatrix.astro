@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import SectionHeading from '../layout/SectionHeading.astro';
+import ProductCard from './ProductCard.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  products: CollectionEntry<'products'>[];
+  heading?: {
+    eyebrow?: string;
+    title: string;
+    description?: string;
+  };
+  showIncubation?: boolean;
+}
+
+const {
+  products,
+  heading = {
+    eyebrow: '核心产品矩阵',
+    title: '两款核心产品，打通案卷到立案',
+    description: '标准化 SaaS 与半标准化部署并行，可按律所业务习惯配置流程与规则',
+  },
+  showIncubation = true,
+} = Astro.props;
+---
+
+<Section id="products">
+  <Container>
+    <SectionHeading
+      eyebrow={heading.eyebrow}
+      title={heading.title}
+      description={heading.description}
+    />
+
+    <div class="mt-10 grid gap-8 md:grid-cols-2 xl:mt-12">
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+
+    {
+      showIncubation && (
+        <div class="mt-8 flex flex-col gap-4 rounded-lg border border-dashed border-line-strong bg-surface px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
+          <div>
+            <p class="text-[14px] leading-[22px] text-ink">下一个产品位 · 持续研发中</p>
+            <p class="caption text-body-soft">
+              债务管理、合规风控等律所效率工具正在孵化，欢迎提出定制需求
+            </p>
+          </div>
+          <a
+            href="/demo?intent=custom"
+            class="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] border border-line-strong px-4 text-[13px] leading-5 text-brand no-underline transition hover:border-brand"
+          >
+            提交产品需求
+            <Icon name="arrowRight" size={14} class="ml-1" />
+          </a>
+        </div>
+      )
+    }
+  </Container>
+</Section>

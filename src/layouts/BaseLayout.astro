@@ -1,0 +1,53 @@
+---
+import '../styles/tokens.css';
+import { site } from '../lib/site';
+import { buildSeo } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  schemas?: unknown[];
+}
+
+const { title, description, noindex, ogImage, schemas = [] } = Astro.props;
+const seo = buildSeo({ title, description, noindex, ogImage }, Astro.url.pathname);
+const ogImageUrl = new URL(seo.ogImage, Astro.site ?? 'https://www.example.com');
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.fullTitle}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={seo.canonical} />
+    {seo.noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b1f3a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={seo.fullTitle} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={seo.canonical} />
+    <meta property="og:image" content={ogImageUrl.toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seo.fullTitle} />
+    <meta name="twitter:description" content={seo.description} />
+
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,58 @@
+---
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import SectionHeading from '../layout/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const cards = [
+  {
+    icon: 'sparkles',
+    title: '法律领域 Agent Skills 编排',
+    desc: '把要素抽取、案情分析、规则校验、驳回诊断封装为可复用 AI Skills，让 AI 直接执行业务动作。',
+  },
+  {
+    icon: 'bolt',
+    title: 'RPA 自动化 + 大模型双引擎',
+    desc: '高精度流程自动化结合大模型语义理解，打通跨系统操作壁垒，实现批量立案与状态回传闭环。',
+  },
+  {
+    icon: 'shield',
+    title: '人机协同与数据可控',
+    desc: '关键节点可追溯、人工可干预、数据严格隔离，确保系统在律所严谨合规的环境中稳定运行。',
+  },
+];
+---
+
+<Section>
+  <Container>
+    <SectionHeading
+      eyebrow="技术与 AI 能力"
+      title="让 AI 真正执行法律任务，而不止于问答"
+      description="大模型负责推理，Agent Skills 负责执行，RPA 负责跨系统操作，人工负责最终确认。"
+    />
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2 xl:mt-12 xl:grid-cols-3">
+      {
+        cards.map((card) => (
+          <article class="card flex flex-col p-6 md:p-7">
+            <span class="icon-tile h-12 w-12 rounded-tile">
+              <Icon name={card.icon} size={22} />
+            </span>
+            <h3 class="h5 mt-5 text-ink">{card.title}</h3>
+            <p class="body-sm mt-3 text-body-soft">{card.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-8">
+      <a
+        href="/technology"
+        class="inline-flex items-center gap-1.5 text-[13px] leading-5 text-brand no-underline hover:underline"
+      >
+        了解我们的技术能力
+        <Icon name="arrowRight" size={14} />
+      </a>
+    </div>
+  </Container>
+</Section>

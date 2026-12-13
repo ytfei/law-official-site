@@ -1,0 +1,57 @@
+---
+interface Props {
+  variant?: 'full' | 'compact';
+}
+const { variant = 'full' } = Astro.props;
+
+const rows = [
+  {
+    title: '批量立案 · 京0105 批 12 件',
+    desc: '提交成功 10 · 待补正 2',
+  },
+  {
+    title: '状态巡检 · 09:30',
+    desc: '同步 24 件 · 无异常',
+  },
+  {
+    title: '驳回处理 · 粤0304 批 4 件',
+    desc: '已生成补正材料 · 待确认',
+  },
+];
+---
+
+<div class="relative">
+  <div class="rounded-card border border-line bg-white p-6 shadow-card md:p-7">
+    <div class="flex items-center justify-between gap-4">
+      <p class="text-[14px] leading-[22px] text-ink">立案任务看板</p>
+      <span class="text-[11px] leading-[22px] text-brand">今日 36 件</span>
+    </div>
+
+    <div class="mt-4 h-px w-full bg-line"></div>
+
+    <div class="mt-4 space-y-3">
+      {
+        rows.map((row) => (
+          <div class="rounded-xl bg-surface px-4 py-3">
+            <p class="text-[13px] leading-6 text-body-soft">{row.title}</p>
+            <p class="text-[12px] leading-5 text-brand">{row.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-4 text-[13px] leading-5 text-brand">今日自动立案 36 件 · 平均 2 分钟/件</p>
+  </div>
+
+  {
+    variant === 'full' && (
+      <div class="mt-4 rounded-tile border border-line bg-white px-4 py-3 shadow-float xl:absolute xl:-bottom-8 xl:-right-6 xl:mt-0 xl:w-[270px]">
+        <p class="text-[13px] leading-[22px] text-body-soft">
+          案卷要素已同步
+          <br />
+          128 份材料 · 无需重复录入
+        </p>
+      </div>
+    )
+  }
+</div>

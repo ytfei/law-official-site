@@ -1,0 +1,64 @@
+---
+import { nav, isNavActive } from '../../lib/nav';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import MobileNav from './MobileNav.astro';
+
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<header
+  id="site-header"
+  data-transparent={transparent ? 'true' : 'false'}
+  class="fixed inset-x-0 top-0 z-50"
+>
+  <div class="header-inner container-site">
+    <a href="/" class="flex items-center gap-2.5 text-white no-underline">
+      <span class="grid h-7 w-7 place-items-center rounded-lg bg-brand">
+        <Icon name="scale" size={16} class="text-white" />
+      </span>
+      <span class="text-[22px] leading-[30px] tracking-wide">律智科技</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="主导航">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="nav-link"
+            aria-current={isNavActive(pathname, item) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden lg:block">
+      <Button href="/demo" size="sm" class="w-[168px]">预约免费演示</Button>
+    </div>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      class="grid h-10 w-10 place-items-center rounded-lg text-white lg:hidden"
+      aria-label="打开菜单"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+    >
+      <Icon name="menu" size={24} />
+    </button>
+  </div>
+
+  <MobileNav />
+</header>
+
+<script>
+  import { initHeader } from '../../scripts/header';
+  initHeader();
+</script>

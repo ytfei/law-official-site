@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
+import Section from '../../components/layout/Section.astro';
+import Container from '../../components/layout/Container.astro';
+import ProductCard from '../../components/sections/ProductCard.astro';
+import CtaBanner from '../../components/sections/CtaBanner.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<PageLayout
+  title="核心产品"
+  description="律所案卷管理系统与立案机器人：标准化 SaaS 与半标准化部署并行，打通案卷归档、要素提取、批量出文到自动立案的全链路。"
+  schemas={[
+    breadcrumbSchema([
+      { name: '首页', path: '/' },
+      { name: '核心产品', path: '/products' },
+    ]),
+  ]}
+>
+  <PageHero
+    eyebrow="核心产品"
+    title="两款产品，覆盖案卷到立案"
+    description="标准化 SaaS 与半标准化部署并行，按律所业务习惯配置流程与规则。"
+  />
+
+  <Section>
+    <Container>
+      <h2 class="sr-only">全部产品</h2>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+
+      <div
+        class="mt-8 flex flex-col gap-4 rounded-lg border border-dashed border-line-strong bg-surface px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8"
+      >
+        <div>
+          <p class="text-[14px] leading-[22px] text-ink">下一个产品位 · 持续研发中</p>
+          <p class="caption text-body-soft">
+            债务管理、合规风控等律所效率工具正在孵化，欢迎提出定制需求
+          </p>
+        </div>
+        <a
+          href="/demo?intent=custom"
+          class="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] border border-line-strong px-4 text-[13px] leading-5 text-brand no-underline transition hover:border-brand"
+        >
+          提交产品需求
+          <Icon name="arrowRight" size={14} class="ml-1" />
+        </a>
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBanner
+    title="不确定选哪款？让顾问帮你判断"
+    description="告诉我们案件类型与月均批量，我们会给出产品组合与上线排期建议。"
+    label="预约产品演示"
+    href="/demo"
+    secondaryLabel="了解技术能力"
+    secondaryHref="/technology"
+  />
+</PageLayout>

@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import SectionHeading from '../layout/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  entry?: CollectionEntry<'cases'>;
+}
+
+const { entry } = Astro.props;
+const c = entry?.data;
+---
+
+<Section>
+  <Container>
+    <SectionHeading
+      eyebrow="定制开发与行业案例"
+      title="不止于标准产品，更为律所定制专属业务系统"
+      description="从需求梳理、架构设计到落地交付，一站式承接律所创新业务模式"
+    />
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-[1.65fr_1fr] xl:mt-12">
+      {
+        c && (
+          <article class="relative flex flex-col overflow-hidden rounded-card bg-navy p-7 text-white md:p-8">
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand/25"
+            />
+            <span class="inline-flex h-6 w-fit items-center rounded-full bg-white/10 px-3 text-xs leading-5 text-on-dark-accent">
+              {c.scene}
+            </span>
+
+            <h3 class="h4 relative mt-5 text-white">{c.title}</h3>
+            <p class="body-sm relative mt-3 max-w-[460px] text-on-dark-2">{c.summary}</p>
+
+            <ul class="relative mt-6 space-y-1.5">
+              {c.highlights.map((item, index) => (
+                <li class="flex items-baseline gap-2.5 text-[13px] leading-[26px] text-on-dark-accent">
+                  <span class="text-[11px] text-on-dark-3 [font-variant-numeric:tabular-nums]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={`/cases/${c.slug}`}
+              class="relative mt-8 inline-flex w-fit items-center gap-1.5 text-[13px] leading-5 text-white no-underline hover:text-on-dark-4"
+            >
+              查看案例
+              <Icon name="arrowUpRight" size={14} />
+            </a>
+          </article>
+        )
+      }
+
+      <article class="card flex flex-col justify-center p-7 md:p-8">
+        <h3 class="h4 text-ink">有专属律所业务系统定制需求？</h3>
+        <p class="body-sm mt-3 text-body-soft">技术顾问将在 1 个工作日内给出可行方案与排期评估。</p>
+        <div class="mt-6">
+          <Button href="/demo?intent=custom">联系技术顾问</Button>
+        </div>
+        <p class="mt-4 flex items-center gap-2 text-[12px] leading-[18px] text-muted">
+          <Icon name="clock" size={14} class="text-brand" />
+          工作日 9:00–19:00 · 一对一沟通
+        </p>
+      </article>
+    </div>
+  </Container>
+</Section>

@@ -1,0 +1,869 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://modao.cc"><title>律智科技官网-总览</title></head><body><style data-mb-generated>@font-face {
+  font-family: 'PingFangSC';
+  font-style: normal;
+  font-weight: 400;
+  src: local('PingFangSC-Regular'), local('PingFang SC Regular'), local('.PingFangSC-Regular'), local('.PingFang SC Regular'), local('PingFangSC'), local('PingFang SC'), url('https://cdn-release.modao.cc/fonts/zh-CN/PingFangSC/Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PingFangSC';
+  font-style: normal;
+  font-weight: 500;
+  src: local('PingFangSC-Medium'), local('PingFang SC Medium'), local('.PingFangSC-Medium'), local('.PingFang SC Medium'), url('https://cdn-release.modao.cc/fonts/zh-CN/PingFangSC/Medium.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PingFangSC';
+  font-style: normal;
+  font-weight: 600;
+  src: local('PingFangSC-Semibold'), local('PingFang SC Semibold'), local('.PingFangSC-Semibold'), local('.PingFang SC Semibold'), url('https://cdn-release.modao.cc/fonts/zh-CN/PingFangSC/SemiBold.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+    box-sizing: border-box;
+  }
+  :not(input) {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    background-color: #EFEFEF;
+  }
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    color: rgb(82, 94, 113);
+    font-family: -apple-system, "SF UI Text", "Helvetica Neue", Arial,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "WenQuanYi Zen Hei", sans-serif;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  .mb-wrapper,
+  .mb-icon {
+    appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+  }
+  p {
+    margin: 0;
+  }
+  .mb-visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .mb-document,
+  main.mb-page {
+    position: relative;
+  }
+  main.mb-page {
+    box-sizing: border-box;
+  }
+  .mb-canvas {
+    position: relative;
+    overflow: hidden;
+  }
+  .mb-route-canvas[hidden] {
+    display: none !important;
+  }
+  .mb-page-directory {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2147483646;
+    width: 180px;
+    max-height: calc(100vh - 32px);
+    overflow: hidden;
+    border: 1px solid rgba(0, 18, 38, 0.15);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 4px 12px rgba(0, 18, 38, 0.12);
+    color: #415058;
+  }
+  .mb-page-directory.mb-collapsed {
+    width: 34px;
+    height: 34px;
+    max-height: none;
+  }
+  .mb-page-directory-details {
+    width: 100%;
+  }
+  .mb-page-directory-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    padding-right: 30px;
+    cursor: grab;
+    font-weight: 600;
+    list-style: none;
+    user-select: none;
+    touch-action: none;
+  }
+  .mb-page-directory-count {
+    display: inline-flex;
+    gap: 3px;
+    color: #737982;
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+  }
+  .mb-page-directory-title:active {
+    cursor: grabbing;
+  }
+  .mb-page-directory-title::-webkit-details-marker {
+    display: none;
+  }
+  .mb-page-directory-title::after {
+    position: absolute;
+    top: 50%;
+    right: 11px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: '';
+    transform: translateY(-65%) rotate(45deg);
+    transition: transform 120ms ease;
+  }
+  .mb-page-directory-details:not([open]) .mb-page-directory-title::after {
+    transform: translateY(-35%) rotate(-45deg);
+  }
+  .mb-page-directory.mb-collapsed .mb-page-directory-title {
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    padding: 0;
+    font-size: 0;
+  }
+  .mb-page-directory.mb-collapsed .mb-page-directory-title::after {
+    right: 12px;
+  }
+  .mb-page-directory.mb-collapsed .mb-page-directory-label,
+  .mb-page-directory.mb-collapsed .mb-page-directory-count {
+    display: none;
+  }
+  .mb-page-directory-list {
+    max-height: calc(100vh - 82px);
+    overflow: auto;
+    border-top: 1px solid rgba(0, 18, 38, 0.1);
+    padding: 4px;
+  }
+  .mb-page-directory-link {
+    width: 100%; border: 0; background: transparent; font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow: hidden;
+    padding: 6px 8px;
+    border-radius: 4px;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mb-page-directory-index {
+    flex: 0 0 18px;
+    color: #8b919a;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .mb-page-directory-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mb-page-directory-link:hover { background: rgba(22, 132, 252, 0.08); }
+  .mb-page-directory-link.mb-active {
+    background: rgba(22, 132, 252, 0.12);
+    color: #1684fc;
+  }
+  .mb-overlay {
+    position: fixed;
+    z-index: 2147483647;
+  }
+  .mb-runtime-overlay-root {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+  }
+  .mb-runtime-overlay-root > * { pointer-events: auto; }
+  .mb-runtime-overlay-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+  }
+  .mb-runtime-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: transparent;
+    pointer-events: auto;
+  }
+  .mb-overlay-border {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .mb-node {
+    position: absolute;
+    transform-origin: center center;
+  }
+  .mb-container-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+  .mb-container-content.mb-isClipContent {
+    overflow: hidden;
+  }
+  .mb-rich-text {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
+    word-wrap: break-word;
+  }
+  .mb-wButton,
+  .mb-wIconButton {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .mb-button-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .mb-icon-right {
+    flex-direction: row-reverse;
+  }
+  .mb-button-icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .mb-button-icon + .mb-rich-text {
+    padding: 0 !important;
+    width: fit-content !important;
+  }
+  .mb-icon-svg.mb-fill {
+    fill: currentColor;
+  }
+  .mb-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    -webkit-user-drag: none;
+  }
+  .mb-wImage > .mb-image-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    user-select: none;
+  }
+  .mb-image {
+    position: absolute;
+    display: block;
+    max-width: none;
+  }
+  .mb-form-control {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 8px;
+    border: 0;
+    border-radius: inherit;
+    outline: 0;
+    background: inherit;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+  }
+  .mb-selection-control {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: flex-start;
+    align-content: space-between;
+  }
+  .mb-selection-option {
+    display: flex;
+    position: relative;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .mb-selection-option input {
+    appearance: none;
+    flex: none;
+    margin: 0 8px 0 0;
+    border: 1px solid;
+    background-clip: content-box;
+    cursor: pointer;
+    width: 1em;
+    height: 1em;
+  }
+  .mb-selection-option input[type='radio'] {
+    border-radius: 50%;
+  }
+  .mb-selection-option input[type='checkbox'] {
+    border-radius: 12.5%;
+    background-clip: border-box;
+  }
+  .mb-selection-option input.mb-checked[type='radio'] {
+    padding: calc(1em / 5.3);
+  }
+  .mb-chart-data {
+    width: 100%;
+    height: 100%;
+  }
+  .mb-tooltip {
+    overflow: visible;
+  }
+  .mb-tooltip-arrow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    left: 50%;
+    bottom: -5px;
+    transform: rotate(45deg);
+    background: inherit;
+  }
+  .mb-tooltip-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .mb-switch-control {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+  .mb-switch-control > input {
+    position: absolute;
+    opacity: 0;
+  }
+  .mb-switch-track {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: #c7c7cc;
+  }
+  .mb-switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    height: calc(100% - 4px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px #0003;
+  }
+  .mb-status-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+  .mb-file-input,
+  .mb-media,
+  .mb-audio-control,
+  .mb-slider-control,
+  .mb-webpage-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .mb-map-grid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(30deg, transparent 48%, #dce3dc 49% 51%, transparent 52%),
+      linear-gradient(-30deg, #eef2ed 48%, #dce3dc 49% 51%, #eef2ed 52%);
+    background-size: 36px 36px;
+  }
+  .mb-map-pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    color: #e44335;
+    font-size: 24px;
+    transform: translate(-50%, -50%);
+  }
+  .mb-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+  }
+  .mb-table td {
+    border: 1px solid #d9dde3;
+    padding: 4px;
+  }
+  .mb-search-control,
+  .mb-stepper-control,
+  .mb-pagination,
+  .mb-segmented,
+  .mb-tabs-list {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+  .mb-search-control {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .mb-search-control input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+  }
+  .mb-stepper-control > * {
+    display: grid;
+    height: 100%;
+    place-items: center;
+  }
+  .mb-stepper-control output {
+    flex: 1;
+  }
+  .mb-menu ul {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mb-menu li {
+    flex: 1;
+  }
+  .mb-menu button {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  .mb-collapse {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+  }
+  .mb-collapse summary {
+    padding: 6px;
+  }
+  .mb-shape-svg,
+  .mb-line-svg,
+  .mb-arrow-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .mb-shape-svg polygon {
+    fill: currentColor;
+  }
+  .mb-line-svg line,
+  .mb-arrow-svg line {
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .mb-arrow-svg marker path {
+    fill: currentColor;
+  }
+  .mb-placeholder-content {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+  }
+  .mb-code-content,
+  .mb-markdown-content {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: auto;
+    padding: 8px;
+    white-space: pre-wrap;
+  }
+  .mb-keyboard-keys {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 6px;
+  }
+  .mb-keyboard-keys kbd {
+    display: grid;
+    flex: 1 0 8%;
+    place-items: center;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 1px 1px #0003;
+  }
+  .mb-swimlane-title {
+    height: 28px;
+    padding: 4px;
+    border-bottom: 1px solid currentColor;
+  }
+  .mb-flow-label {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+  }
+  .mb-tree-list,
+  .mb-mind-list {
+    margin: 0;
+    padding: 8px 8px 8px 24px;
+  }
+  .mb-graph-surface {
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#aeb4bc 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+  .mb-tree-node.mb-wLr {
+    background:rgba(255, 140, 25, 0.15) !important;
+    border:1px solid #FF8C19 !important;
+  }
+
+  .mb-tree-node[hidden] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mb-canClickableHighWidget {
+    cursor: pointer;
+  }
+
+  @keyframes mbInteractionHighlightFlash {
+    0%, 100% { outline-color: transparent; background-color:transparent;}
+    20%, 60% { outline-color: #ff8c19; background-color:rgba(255, 140, 25, 0.15);}
+    40%, 80% { outline-color: rgba(255, 140, 25, 0.18); }
+  }
+  .mb-interaction-highlight {
+    position: fixed;
+    z-index: 2147483647;
+    pointer-events: none;
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    animation: mbInteractionHighlightFlash ease-in-out 0.6s;
+  }
+  .mb-interaction-highlight-root {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(222, 224, 226);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 18, 38, 0.3);
+  }
+.mb-rResCanvas > .mb-canvas-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      contain: layout;
+      display: flex;
+      flex-direction: column;
+    }
+    .mb-rResCanvas > .mb-canvas-viewport > .mb-container-content {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .mb-rResCanvas > .mb-canvas-viewport > .mb-container-content.mb-isClipContent { overflow: hidden; }
+.mb-rich-text p,.mb-rich-text h1,.mb-rich-text h2,.mb-rich-text h3,
+  .mb-rich-text h4,.mb-rich-text h5,.mb-rich-text h6,
+  .mb-rich-text blockquote,.mb-rich-text pre { margin-top:0; }
+  .mb-rich-text > :last-child { margin-bottom:0; }
+.mb-wIcon .mb-svg-icon-path-icon { width:100%;height:100%;vertical-align:top; }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill { fill:var(--mb-icon-fill); }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [fill]:not([fill='none']) {
+    fill:var(--mb-icon-fill);stroke:none;
+  }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [stroke]:not([stroke='none']) {
+    stroke:var(--mb-icon-fill);fill:none;
+  }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [fill='none'][stroke] {
+    fill:none;stroke:var(--mb-icon-fill);
+  }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [stroke='none'][fill] {
+    stroke:none;fill:var(--mb-icon-fill);
+  }
+.mb-textarea-wrapper {
+    position:absolute;inset:0;width:100%;height:100%;overflow:hidden;
+  }
+  .mb-textarea-control {
+    position:absolute;left:0;display:block;width:100%;height:100%;
+    border:0;border-radius:inherit;outline:0;background:inherit;
+    resize:none;
+  }
+  .mb-textarea-control::placeholder {
+    color:inherit;font:inherit;line-height:inherit;word-break:break-all;
+    opacity:1;
+  }
+
+    .mb-Android-Check{display:flex;width:100%;height:100%;align-items:center; cursor: pointer; user-select: none;}
+    .mb-Android-Check input{position:absolute;opacity:0}
+    .mb-Android-Check .mb-CheckState{display:block;width:100%;height:100%;border:1px solid currentColor}
+    .mb-Android-Check input:checked+.mb-CheckState{background:currentColor}
+  .mb-s-1khryo6{background:rgba(255,255,255,1);border-radius:0px;margin:0}.mb-s-xhz3e3{background:rgba(255,255,255,1)}.mb-s-1j6uhlj{color:#C8D6E8;font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:center;justify-content:center;white-space:pre}.mb-s-1jggp{background:rgba(37,99,235,1);border-radius:12px;color:rgba(255,255,255,1);font-family:PingFangSC;font-size:14px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden}.mb-s-1vph1z8{color:rgba(255,255,255,1);font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;align-items:center;justify-content:center;padding:0}.mb-s-kaqo1v{color:rgba(255,255,255,1);font-family:PingFangSC;font-size:15px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;align-items:center;justify-content:center;padding:0}.mb-s-jzjd7j{background:rgba(247,249,252,1);border-radius:12px}.mb-s-3ztep2{color:#5B6B82;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-17wo2nr{color:#2563EB;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-1x4gy0z{color:#2563EB;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:1px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-9ex3f4{background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:20px;box-shadow:0px 16px 40px 0px rgba(11,31,58,0.078)}.mb-s-1llykth{background:rgba(238,244,255,1);border-radius:14px}.mb-s-1340zf0{border-radius:0px;display:flex;align-items:center;justify-content:center}.mb-s-hl3yx0{display:block;min-width:26px;min-height:26px;--mb-icon-fill:rgba(16,28,46,1)}.mb-s-144nttx{color:#2563EB;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:right;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-end;justify-content:center;white-space:pre}.mb-s-r62gar{color:#0B1F3A;font-family:PingFangSC;font-size:24px;font-weight:400;font-style:normal;line-height:32px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-ac36i0{color:#5B6B82;font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:26px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-s-186n57s{color:#3D4C63;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:30px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-s-tqksgz{background:rgba(37,99,235,1);border-radius:10px;color:rgba(255,255,255,1);font-family:PingFangSC;font-size:14px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden}.mb-s-xvrrbx{border-color:rgba(201,214,232,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:10px;color:rgba(16,28,46,1);font-family:PingFangSC;font-size:14px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden}.mb-s-wyo1rd{color:rgba(16,28,46,1);font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;align-items:center;justify-content:center;padding:0}.mb-s-nk24j6{color:#5B6B82;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-1nnjekv{background:rgba(245,248,255,1);border-color:rgba(187,187,187,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:0px}.mb-s-xv3mu4{color:#0B1F3A;font-family:PingFangSC;font-size:32px;font-weight:400;font-style:normal;line-height:44px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-s-m7gpdn{color:#5B6B82;font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-1r5jjno{background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:16px}.mb-s-euroat{color:#2563EB;font-family:PingFangSC;font-size:24px;font-weight:400;font-style:normal;line-height:30px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-j06x41{color:#0B1F3A;font-family:PingFangSC;font-size:16px;font-weight:400;font-style:normal;line-height:26px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-a9ara{color:#5B6B82;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:25px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-s-uc2bdi{background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:18px}.mb-s-kjfknk{color:#0B1F3A;font-family:PingFangSC;font-size:17px;font-weight:400;font-style:normal;line-height:26px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-m6v05n{color:#5B6B82;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:26px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-s-dscmye{color:#0B1F3A;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-1qddv4i{background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:24px;box-shadow:0px 20px 50px 0px rgba(11,31,58,0.078)}.mb-s-k3qmf4{color:#5B6B82;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:18px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-19vbpez{background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:10px;overflow:hidden;color:rgba(16,28,46,1);font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center}.mb-s-1jxjm1j{padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:8px}.mb-s-29v9s5{color:#101C2E;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-165hl3i{color:#2563EB;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:1px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-reslxj{color:#0B1F3A;font-family:PingFangSC;font-size:44px;font-weight:400;font-style:normal;line-height:56px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-mxyrcu{color:#3D4C63;font-family:PingFangSC;font-size:18px;font-weight:400;font-style:normal;line-height:32px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-1dmq17g{background:rgba(37,99,235,1);border-radius:12px;color:rgba(255,255,255,1);font-family:PingFangSC;font-size:15px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden}.mb-s-nqxmzq{border-color:rgba(201,214,232,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:12px;color:rgba(16,28,46,1);font-family:PingFangSC;font-size:15px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden}.mb-s-114eowa{color:rgba(16,28,46,1);font-family:PingFangSC;font-size:15px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;align-items:center;justify-content:center;padding:0}.mb-s-1picl6m{background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:20px;box-shadow:0px 18px 44px 0px rgba(11,31,58,0.078)}.mb-s-1vwg0yz{color:#101C2E;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-1w3tzsq{color:#3D4C63;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-5j9wyq{color:#0B1F3A;font-family:PingFangSC;font-size:28px;font-weight:400;font-style:normal;line-height:40px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-zkozj3{background:rgba(247,249,252,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:18px}.mb-s-ksciyf{color:#5B6B82;font-family:PingFangSC;font-size:16px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-tkk9tl{color:#5B6B82;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-s-q8srpp{background:rgba(255,255,255,1);border-color:rgba(37,99,235,0.102);border-style:solid;border-width:1px 1px 1px 1px;border-radius:18px}.mb-s-fn44nj{color:#2563EB;font-family:PingFangSC;font-size:16px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-10jgat1{color:#3D4C63;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-s-1lctoup{color:#0B1F3A;font-family:PingFangSC;font-size:26px;font-weight:400;font-style:normal;line-height:36px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-1sm4tp5{color:#0B1F3A;font-family:PingFangSC;font-size:20px;font-weight:400;font-style:normal;line-height:30px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-12ujnyt{color:#0B1F3A;font-family:PingFangSC;font-size:26px;font-weight:400;font-style:normal;line-height:32px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-s-13z5vpr{color:#8A99AD;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:18px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre}.mb-rs-da01c7{line-height:20px}
+.mb-document {
+  padding: 16px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px
+}
+
+.mb-document main.mb-page {
+  display: flex !important;
+  width: 100% !important;
+  height: var(--mb-overview-row-height) !important;
+  margin: 0 !important;
+  overflow: auto hidden !important;
+  gap: 40px;
+}
+
+.mb-document .mb-route-canvas {
+  display: block !important;
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+  background: transparent !important;
+  flex-shrink: 0;
+}
+
+.mb-document .mb-route-canvas .mb-canvas-viewport,
+.mb-document .mb-route-canvas .mb-container-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+</style><div class="mb-document" data-mb-overview="true"><main id="mb-fk46n7" class="mb-page" data-mb-cid="rbpVddvcHNu8xGn2s" data-mb-type="rResBunch" style="width:900px;height:1440px;--mb-sticky-header-height:0px;--mb-sticky-footer-height:0px;--mb-overview-row-height:4300px;overflow-x:hidden;overflow-y:overlay;margin:0 auto"><div data-mb-cid="llmVddwh0kNDCPHLp" data-mb-type="rResCanvas" class="mb-tree-node mb-rResCanvas mb-route-canvas mb-s-1khryo6" style="position:absolute;left:0;top:0;width:1440px;height:4300px;z-index:1" data-mb-route="#%E9%A6%96%E9%A1%B5"><div class="mb-canvas-viewport mb-s-xhz3e3" style=""><div class="mb-container-content mb-isClipContent mb-s-xhz3e3" style=""><div data-mb-cid="llmVddwns0K19nSbE" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:0px;top:0px;width:1440px;height:900px;z-index:1;background:rgba(11,31,58,1);border-radius:0px"></div><div data-mb-cid="llmVddwns0So5IqJN" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:860px;top:-130px;width:640px;height:640px;z-index:2;background:rgba(37,99,235,0.18);border-radius:320px"></div><div data-mb-cid="llmVddwns0vIksZzJ" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:0px;top:510px;width:360px;height:360px;z-index:3;background:rgba(14,165,233,0.102);border-radius:180px"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:26px;width:140px;height:30px;z-index:30;color:#FFFFFF;font-family:PingFangSC;font-size:22px;font-weight:400;font-style:normal;line-height:30px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddwns0HZ8G05W" data-mb-type="wRichText">律智科技</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:560px;top:34px;width:64px;height:20px;z-index:30;color:#FFFFFF;font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:center;justify-content:center;white-space:pre" data-mb-cid="llmVddwns0UWf76kY" data-mb-type="wRichText">首页</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-center mb-s-1j6uhlj" style="position:absolute;left:656px;top:34px;width:96px;height:20px;z-index:30" data-mb-cid="llmVddwns0TAbA5sA" data-mb-type="wRichText">核心产品</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-center mb-s-1j6uhlj" style="position:absolute;left:784px;top:34px;width:132px;height:20px;z-index:30" data-mb-cid="llmVddwns0yjjyduF" data-mb-type="wRichText">技术与 AI 能力</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-center mb-s-1j6uhlj" style="position:absolute;left:948px;top:34px;width:96px;height:20px;z-index:30" data-mb-cid="llmVddwns0vukxJZD" data-mb-type="wRichText">定制案例</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-center mb-s-1j6uhlj" style="position:absolute;left:1076px;top:34px;width:96px;height:20px;z-index:30" data-mb-cid="llmVddwns0w7dWauV" data-mb-type="wRichText">关于团队</div><button data-mb-cid="llmVddwns01dNhhL0" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-1jggp" style="position:absolute;left:1200px;top:20px;width:168px;height:48px;z-index:31" type="button" aria-label="预约免费演示"><div class="mb-rich-text mb-s-1vph1z8" style=""><p class="mb-rs-da01c7">预约免费演示</p></div></button><div data-mb-cid="llmVddwns0AkGNhx1" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:112px;top:168px;width:470px;height:36px;z-index:20;background:rgba(255,255,255,0.122);border-radius:18px"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:112px;top:176px;width:470px;height:20px;z-index:21;color:#BBD5FF;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:center;justify-content:center;white-space:pre" data-mb-cid="llmVddwns0DQRbpv3" data-mb-type="wRichText">专注法律科技研发 · AI &amp; Agent Skills 驱动</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:232px;width:720px;height:132px;z-index:21;color:#FFFFFF;font-family:PingFangSC;font-size:42px;font-weight:400;font-style:normal;line-height:58px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddwns0uKwU4ot" data-mb-type="wRichText">用 AI 与自动化智能体
+重塑律所案件管理与批量诉讼效率</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:392px;width:640px;height:96px;z-index:21;color:#A9BBD4;font-family:PingFangSC;font-size:16px;font-weight:400;font-style:normal;line-height:31px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddwns0RWrodVT" data-mb-type="wRichText">我们是专注于律师服务的专业研发团队。深度融合大模型与 Agent Skills 技术，
+打造从案卷要素提取、批量文书生成到自动批量立案的全流程效率工具，
+助力律所降本增效。</div><button data-mb-cid="llmVddwns0uxaFhp9" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left" style="position:absolute;left:112px;top:528px;width:236px;height:54px;z-index:22;background:rgba(37,99,235,1);border-radius:12px;box-shadow:0px 10px 24px 0px rgba(37,99,235,0.078);color:rgba(255,255,255,1);font-family:PingFangSC;font-size:15px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden" type="button" aria-label="预约产品演示"><div class="mb-rich-text mb-s-kaqo1v" style=""><p class="mb-rs-da01c7">预约产品演示</p></div></button><button data-mb-cid="llmVddwns02VdcmpW" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left" style="position:absolute;left:372px;top:528px;width:210px;height:54px;z-index:22;border-color:rgba(255,255,255,0.349);border-style:solid;border-width:1px 1px 1px 1px;border-radius:12px;color:rgba(255,255,255,1);font-family:PingFangSC;font-size:15px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden" type="button" aria-label="探索核心产品"><div class="mb-rich-text mb-s-kaqo1v" style=""><p class="mb-rs-da01c7">探索核心产品</p></div></button><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:640px;width:660px;height:22px;z-index:21;color:#7C93B4;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddwns0OfTMsty" data-mb-type="wRichText">已服务 12+ 律所团队 · 覆盖 8 个省市法院立案规则 · 批量立案效率平均提升 70%</div><div data-mb-cid="llmVddwns0NzJmqA3" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:772px;top:300px;width:556px;height:440px;z-index:4;background:rgba(255,255,255,1);border-radius:20px;box-shadow:0px 18px 44px 0px rgba(11,31,58,0.078)"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:804px;top:328px;width:260px;height:22px;z-index:5;color:#101C2E;font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddwns0kiGCj4l" data-mb-type="wRichText">案卷智能工作台</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-right" style="position:absolute;left:1196px;top:328px;width:100px;height:22px;z-index:5;color:#2563EB;font-family:PingFangSC;font-size:11px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:right;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-end;justify-content:center;white-space:pre" data-mb-cid="llmVddwns0hImHLxC" data-mb-type="wRichText">AI 运行中</div><div data-mb-cid="llmVddwns0P0hvqp9" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:804px;top:363.5px;width:492px;height:1px;z-index:5;background:rgba(227,233,242,1);border-radius:0px"></div><div data-mb-cid="llmVddwns0lWzSFp7" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-jzjd7j" style="position:absolute;left:804px;top:380px;width:492px;height:74px;z-index:5"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-3ztep2" style="position:absolute;left:820px;top:392px;width:460px;height:50px;z-index:6" data-mb-cid="llmVddwns0zesTjK8" data-mb-type="wRichText">（2024）京0105民初 1287 号
+买卖合同纠纷 · 已提取 12 项要素 · 原文已核对</div><div data-mb-cid="llmVddwns06zTLFj6" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-jzjd7j" style="position:absolute;left:804px;top:466px;width:492px;height:74px;z-index:5"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-3ztep2" style="position:absolute;left:820px;top:478px;width:460px;height:50px;z-index:6" data-mb-cid="llmVddwns0hQe9ics" data-mb-type="wRichText">（2024）沪0115民初 0932 号
+金融借款合同纠纷 · 已生成起诉书 · 待提交</div><div data-mb-cid="llmVddwns0GOUYz5X" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-jzjd7j" style="position:absolute;left:804px;top:552px;width:492px;height:74px;z-index:5"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-3ztep2" style="position:absolute;left:820px;top:564px;width:460px;height:50px;z-index:6" data-mb-cid="llmVddwns0xydvjGG" data-mb-type="wRichText">（2024）粤0304民初 4415 号
+劳动争议 · 要素核对中 · 2 项待确认</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-17wo2nr" style="position:absolute;left:804px;top:646px;width:492px;height:20px;z-index:7" data-mb-cid="llmVddwns0eOsa09h" data-mb-type="wRichText">批量文书生成 128 份 · 完成率 100%</div><div data-mb-cid="llmVddwns0LF2Ci7P" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:1150px;top:700px;width:270px;height:62px;z-index:8;background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:14px;box-shadow:0px 12px 28px 0px rgba(11,31,58,0.102)"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:1166px;top:710px;width:240px;height:42px;z-index:9;color:#5B6B82;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddwns0yN8eQgR" data-mb-type="wRichText">立案机器人 · 巡检中
+下次同步 09:30 · 无异常</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1x4gy0z" style="position:absolute;left:112px;top:960px;width:300px;height:20px;z-index:5" data-mb-cid="llmVddxlOGuYfCuLy" data-mb-type="wRichText">核心产品矩阵</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:92px;top:992px;width:760px;height:48px;z-index:5;color:#0B1F3A;font-family:PingFangSC;font-size:34px;font-weight:400;font-style:normal;line-height:48px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddxlOGAg33RPq" data-mb-type="wRichText">两款核心产品，打通案卷到立案</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:1048px;width:760px;height:24px;z-index:5;color:#5B6B82;font-family:PingFangSC;font-size:15px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddxlOGOfoCPDb" data-mb-type="wRichText">标准化 SaaS 与半标准化部署并行，可按律所业务习惯配置流程与规则</div><div data-mb-cid="llmVddxlOGQ51PGSY" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-9ex3f4" style="position:absolute;left:112px;top:1104px;width:620px;height:500px;z-index:2"></div><div data-mb-cid="llmVddxlOG7hImTAs" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1llykth" style="position:absolute;left:144px;top:1136px;width:56px;height:56px;z-index:3"></div><div data-mb-cid="llmVddxlOGUcBptKs" data-mb-type="wIcon" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:159px;top:1151px;width:26px;height:26px;z-index:4"><span class="mb-icon mb-svg-icon-wrap mb-s-hl3yx0" style="position:relative;width:100%;height:100%"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><g><path d="M5 7H16C20.4183 7 24 10.5817 24 15V42C24 38.6863 21.3137 36 18 36H5V7Z" fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round"></path><path d="M43 7H32C27.5817 7 24 10.5817 24 15V42C24 38.6863 26.6863 36 30 36H43V7Z" fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round"></path></g></svg></span></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-right mb-s-144nttx" style="position:absolute;left:440px;top:1150px;width:260px;height:20px;z-index:3" data-mb-cid="llmVddxlOGaOie5ng" data-mb-type="wRichText">标准 SaaS 产品</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-r62gar" style="position:absolute;left:144px;top:1212px;width:500px;height:32px;z-index:3" data-mb-cid="llmVddxlOGmI6CYCl" data-mb-type="wRichText">律所案卷管理系统</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-ac36i0" style="position:absolute;left:144px;top:1256px;width:520px;height:52px;z-index:3" data-mb-cid="llmVddxlOGXJ8C6dC" data-mb-type="wRichText">案卷智能归档、要素精准提取与批量文书生成工作台。
+适用对象：律所内勤文员、行政团队</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-186n57s" style="position:absolute;left:144px;top:1322px;width:540px;height:128px;z-index:3" data-mb-cid="llmVddxlOGGCJhhT5" data-mb-type="wRichText">• 极速建案与归档：多格式案卷批量上传、自动结构化整理
+• 要素自动提取：当事人、标的金额、时间线一键识别
+• 原文溯源核对：结果直连原件位置，人工秒级核验
+• 批量文书生成：套用律所模板，一键生成起诉书</div><button data-mb-cid="llmVddxlOGLw3Z0eb" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-tqksgz" style="position:absolute;left:144px;top:1490px;width:152px;height:44px;z-index:3" type="button" aria-label="了解详情"><div class="mb-rich-text mb-s-1vph1z8" style=""><p class="mb-rs-da01c7">了解详情</p></div></button><button data-mb-cid="llmVddxlOGRr4JUmo" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-xvrrbx" style="position:absolute;left:316px;top:1490px;width:136px;height:44px;z-index:3" type="button" aria-label="申请试用"><div class="mb-rich-text mb-s-wyo1rd" style=""><p class="mb-rs-da01c7">申请试用</p></div></button><div data-mb-cid="llmVddxlOGOsJxJpX" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-9ex3f4" style="position:absolute;left:764px;top:1104px;width:620px;height:500px;z-index:2"></div><div data-mb-cid="llmVddxlOGCYCVvif" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1llykth" style="position:absolute;left:796px;top:1136px;width:56px;height:56px;z-index:3"></div><div data-mb-cid="llmVddxlOGcPihqiz" data-mb-type="wIcon" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:811px;top:1151px;width:26px;height:26px;z-index:4"><span class="mb-icon mb-svg-icon-wrap mb-s-hl3yx0" style="position:relative;width:100%;height:100%"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><g><rect width="48" height="48" fill="white" fill-opacity="0.01"></rect><rect x="9" y="18" width="30" height="24" rx="2" fill="none" stroke="#333" stroke-width="4"></rect><circle cx="17" cy="26" r="2" fill="#333"></circle><circle cx="31" cy="26" r="2" fill="#333"></circle><path d="M20 32C18.8954 32 18 32.8954 18 34C18 35.1046 18.8954 36 20 36V32ZM28 36C29.1046 36 30 35.1046 30 34C30 32.8954 29.1046 32 28 32V36ZM20 36H28V32H20V36Z" fill="#333"></path><path d="M24 10V18" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 26V34" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M44 26V34" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="24" cy="8" r="2" stroke="#333" stroke-width="4"></circle></g></svg></span></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-right mb-s-144nttx" style="position:absolute;left:1092px;top:1150px;width:260px;height:20px;z-index:3" data-mb-cid="llmVddxlOGObXMdNA" data-mb-type="wRichText">半标准化部署</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-r62gar" style="position:absolute;left:796px;top:1212px;width:500px;height:32px;z-index:3" data-mb-cid="llmVddxlOGZDMnNHt" data-mb-type="wRichText">立案机器人</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-ac36i0" style="position:absolute;left:796px;top:1256px;width:520px;height:52px;z-index:3" data-mb-cid="llmVddxlOGtdj9wf6" data-mb-type="wRichText">自动批量立案、法院状态定时巡检与 AI 案件分析助手。
+适用对象：主办律师、诉讼团队、批量立案专员</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-186n57s" style="position:absolute;left:796px;top:1322px;width:540px;height:128px;z-index:3" data-mb-cid="llmVddxlOGdX6BW1F" data-mb-type="wRichText">• 自动批量立案：材料整理完成后自动完成网申填报与提交
+• 状态定时巡检：定时同步法院立案进度，异常即时预警
+• 驳回自动处理：按预设流程补正材料并生成处理记录
+• AI Agent Skills：案情梳理、管辖与诉讼请求分析辅助</div><button data-mb-cid="llmVddxlOGD5GPv8b" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-tqksgz" style="position:absolute;left:796px;top:1490px;width:152px;height:44px;z-index:3" type="button" aria-label="了解详情"><div class="mb-rich-text mb-s-1vph1z8" style=""><p class="mb-rs-da01c7">了解详情</p></div></button><button data-mb-cid="llmVddxlOG1XuudDl" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-xvrrbx" style="position:absolute;left:968px;top:1490px;width:136px;height:44px;z-index:3" type="button" aria-label="预约演示"><div class="mb-rich-text mb-s-wyo1rd" style=""><p class="mb-rs-da01c7">预约演示</p></div></button><div data-mb-cid="llmVddxlOGozJQjcW" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:112px;top:1636px;width:1216px;height:88px;z-index:2;background:rgba(247,249,252,1);border-color:rgba(201,214,232,1);border-style:dashed;border-width:1px 1px 1px 1px;border-radius:16px"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:144px;top:1657px;width:700px;height:22px;z-index:3;color:#0B1F3A;font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddxlOGS30l2SO" data-mb-type="wRichText">下一个产品位 · 持续研发中</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-nk24j6" style="position:absolute;left:114px;top:1684px;width:760px;height:20px;z-index:3" data-mb-cid="llmVddxlOGLyCzlJc" data-mb-type="wRichText">债务管理、合规风控等律所效率工具正在孵化，欢迎提出定制需求</div><button data-mb-cid="llmVddxlOGQuUWrhd" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left" style="position:absolute;left:1120px;top:1662px;width:176px;height:36px;z-index:3;border-color:rgba(201,214,232,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:10px;color:rgba(37,99,235,1);font-family:PingFangSC;font-size:13px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden" type="button" aria-label="提交产品需求"><div class="mb-rich-text" style="color:rgba(37,99,235,1);font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;align-items:center;justify-content:center;padding:0"><p class="mb-rs-da01c7">提交产品需求</p></div></button><div data-mb-cid="llmVddxlOG1Wt0e24" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1nnjekv" style="position:absolute;left:0px;top:1780px;width:1440px;height:500px;z-index:1"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1x4gy0z" style="position:absolute;left:112px;top:1800px;width:300px;height:20px;z-index:5" data-mb-cid="llmVddxvfThl3KVwU" data-mb-type="wRichText">全链路业务闭环</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-xv3mu4" style="position:absolute;left:112px;top:1832px;width:900px;height:44px;z-index:5" data-mb-cid="llmVddxvfT9suwsPo" data-mb-type="wRichText">两个产品协同，形成 1 + 1 &gt; 2 的案件作业链</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m7gpdn" style="position:absolute;left:112px;top:1888px;width:900px;height:22px;z-index:5" data-mb-cid="llmVddxvfTevapyxc" data-mb-type="wRichText">同一批案件数据在系统间流转，无需重复录入与二次核对</div><div data-mb-cid="llmVddxvfTazQRN4B" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1r5jjno" style="position:absolute;left:112px;top:1940px;width:286px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-euroat" style="position:absolute;left:136px;top:1964px;width:60px;height:30px;z-index:3" data-mb-cid="llmVddxvfT5u5KPNA" data-mb-type="wRichText">01</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-j06x41" style="position:absolute;left:136px;top:2004px;width:238px;height:26px;z-index:3" data-mb-cid="llmVddxvfTFe2Bs8A" data-mb-type="wRichText">收案建档</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-a9ara" style="position:absolute;left:136px;top:2038px;width:238px;height:100px;z-index:3" data-mb-cid="llmVddxvfTNQh0pd7" data-mb-type="wRichText">案卷系统：文员上传卷宗，
+AI 自动提取当事人、标的
+与时间线，并对照原件核验。</div><div data-mb-cid="llmVddxvfTb1FIVjf" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1r5jjno" style="position:absolute;left:424px;top:1940px;width:286px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-euroat" style="position:absolute;left:448px;top:1964px;width:60px;height:30px;z-index:3" data-mb-cid="llmVddxvfTmMFNRP6" data-mb-type="wRichText">02</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-j06x41" style="position:absolute;left:448px;top:2004px;width:238px;height:26px;z-index:3" data-mb-cid="llmVddxvfTFtaWbJj" data-mb-type="wRichText">批量出文</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-a9ara" style="position:absolute;left:448px;top:2038px;width:238px;height:100px;z-index:3" data-mb-cid="llmVddxvfTsUWVSxZ" data-mb-type="wRichText">案卷系统：一键生成起诉书、
+证据清单等立案材料，模板
+可按律所习惯配置。</div><div data-mb-cid="llmVddxvfTHSjzkCS" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1r5jjno" style="position:absolute;left:736px;top:1940px;width:286px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-euroat" style="position:absolute;left:760px;top:1964px;width:60px;height:30px;z-index:3" data-mb-cid="llmVddxvfT2rSrRYy" data-mb-type="wRichText">03</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-j06x41" style="position:absolute;left:760px;top:2004px;width:238px;height:26px;z-index:3" data-mb-cid="llmVddxvfTx8SaVe4" data-mb-type="wRichText">自动批量立案</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-a9ara" style="position:absolute;left:760px;top:2038px;width:238px;height:100px;z-index:3" data-mb-cid="llmVddxvfTpGqMDZs" data-mb-type="wRichText">立案机器人：材料包直连，
+自动完成网上立案填报与
+批量提交。</div><div data-mb-cid="llmVddxvfTaUW68tP" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1r5jjno" style="position:absolute;left:1048px;top:1940px;width:286px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-euroat" style="position:absolute;left:1072px;top:1964px;width:60px;height:30px;z-index:3" data-mb-cid="llmVddxvfT3pYf1yB" data-mb-type="wRichText">04</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-j06x41" style="position:absolute;left:1072px;top:2004px;width:238px;height:26px;z-index:3" data-mb-cid="llmVddxvfT13VJKyX" data-mb-type="wRichText">状态监控与 AI 分析</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-a9ara" style="position:absolute;left:1072px;top:2038px;width:238px;height:100px;z-index:3" data-mb-cid="llmVddxvfTXArTMBL" data-mb-type="wRichText">立案机器人：定时巡检法院
+状态，自动处理驳回异常，
+AI Skills 辅助案件分析。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1x4gy0z" style="position:absolute;left:112px;top:2340px;width:300px;height:20px;z-index:5" data-mb-cid="llmVddy2iKqW5vh2w" data-mb-type="wRichText">技术与 AI 能力</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-xv3mu4" style="position:absolute;left:112px;top:2372px;width:1000px;height:44px;z-index:5" data-mb-cid="llmVddy2iKb1aTJhR" data-mb-type="wRichText">让 AI 真正执行法律任务，而不止于问答</div><div data-mb-cid="llmVddy2iKpooGHN" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-uc2bdi" style="position:absolute;left:112px;top:2440px;width:390px;height:250px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:140px;top:2478px;width:334px;height:26px;z-index:3" data-mb-cid="llmVddy2iKQ9NcKW9" data-mb-type="wRichText">法律领域 Agent Skills 编排</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:140px;top:2516px;width:334px;height:140px;z-index:3" data-mb-cid="llmVddy2iKvxM9fT2" data-mb-type="wRichText">把要素抽取、案情分析、规则校验、
+驳回诊断封装为可复用 AI Skills，
+让 AI 直接执行业务动作。</div><div data-mb-cid="llmVddy2iKnJ9HB9c" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-uc2bdi" style="position:absolute;left:525px;top:2440px;width:390px;height:250px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:553px;top:2478px;width:334px;height:26px;z-index:3" data-mb-cid="llmVddy2iKln9IuEY" data-mb-type="wRichText">RPA 自动化 + 大模型双引擎</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:553px;top:2516px;width:334px;height:140px;z-index:3" data-mb-cid="llmVddy2iKas6DiGL" data-mb-type="wRichText">高精度流程自动化结合大模型语义
+理解，打通跨系统操作壁垒，
+实现批量立案与状态回传闭环。</div><div data-mb-cid="llmVddy2iK66gmKCL" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-uc2bdi" style="position:absolute;left:938px;top:2440px;width:390px;height:250px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:966px;top:2478px;width:334px;height:26px;z-index:3" data-mb-cid="llmVddy2iKxNudItk" data-mb-type="wRichText">人机协同与数据可控</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:966px;top:2516px;width:334px;height:140px;z-index:3" data-mb-cid="llmVddy2iKwXi3DLg" data-mb-type="wRichText">关键节点可追溯、人工可干预、
+数据严格隔离，确保系统在律所
+严谨合规的环境中稳定运行。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1x4gy0z" style="position:absolute;left:112px;top:2830px;width:300px;height:20px;z-index:5" data-mb-cid="llmVddy2iKaharfTu" data-mb-type="wRichText">定制开发与行业案例</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-xv3mu4" style="position:absolute;left:112px;top:2862px;width:900px;height:44px;z-index:5" data-mb-cid="llmVddy2iKal7DrZp" data-mb-type="wRichText">不止于标准产品，更为律所定制专属业务系统</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m7gpdn" style="position:absolute;left:112px;top:2918px;width:900px;height:22px;z-index:5" data-mb-cid="llmVddy2iKcdSKPRy" data-mb-type="wRichText">从需求梳理、架构设计到落地交付，一站式承接律所创新业务模式</div><div data-mb-cid="llmVddy2iKW515fLx" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:112px;top:2960px;width:740px;height:320px;z-index:2;background:rgba(11,31,58,1);border-color:rgba(187,187,187,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:20px"></div><div data-mb-cid="llmVddy2iKITgWyJM" data-mb-type="wImage" class="mb-tree-node mb-wImage" style="position:absolute;left:112px;top:2960px;width:220px;height:320px;z-index:3;border-radius:20px;color:#bec2c9"><div class="mb-image-wrapper" style="width:100%;height:100%;border-radius:inherit;overflow:hidden;border-color:transparent;border-style:none;border-width:0;box-shadow:none"><div class="mb-image-container" style=""><img class="mb-img" src="/res-img/org/2506/lbr2.jpg" alt="案例配图" style="width:426.67px;height:320px;transform:translate(-103.33px, 0px)" draggable="false"></div></div></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:360px;top:3000px;width:460px;height:28px;z-index:3;color:#FFFFFF;font-family:PingFangSC;font-size:20px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iK2T9SDDy" data-mb-type="wRichText">某律所 · 债务管理带货系统</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:360px;top:3043px;width:460px;height:78px;z-index:3;color:#A9BBD4;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:26px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddy2iKoF5u6pl" data-mb-type="wRichText">结合律所债务管理业务与获客场景，打通业务获客、
+案件跟进与内部协同闭环，实现业务数据精细化沉淀。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:360px;top:3146px;width:460px;height:78px;z-index:3;color:#7FB2FF;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:26px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddy2iKQV7iZI0" data-mb-type="wRichText">01 业务获客与线索建档
+02 案件跟进与节点提醒
+03 数据沉淀与经营复盘</div><div data-mb-cid="llmVddy2iKf4w9a50" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:884px;top:2960px;width:444px;height:320px;z-index:2;background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:20px"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:916px;top:2986px;width:380px;height:56px;z-index:3;color:#0B1F3A;font-family:PingFangSC;font-size:20px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddy2iKgA6l9Pp" data-mb-type="wRichText">有专属律所业务系统定制需求？</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:916px;top:3052px;width:380px;height:46px;z-index:3;color:#5B6B82;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:23px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddy2iK138sbuU" data-mb-type="wRichText">技术顾问将在 1 个工作日内给出可行方案与排期评估。</div><button data-mb-cid="llmVddy2iKBXdWqm3" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-tqksgz" style="position:absolute;left:916px;top:3130px;width:200px;height:46px;z-index:3" type="button" aria-label="联系技术顾问"><div class="mb-rich-text mb-s-1vph1z8" style=""><p class="mb-rs-da01c7">联系技术顾问</p></div></button><div data-mb-cid="llmVddy2iK3Y9Ckcf" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1nnjekv" style="position:absolute;left:0px;top:3340px;width:1440px;height:140px;z-index:1"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-dscmye" style="position:absolute;left:112px;top:3398px;width:280px;height:24px;z-index:3" data-mb-cid="llmVddy2iKvRO9u4E" data-mb-type="wRichText">数据隔离部署 · 案卷独立加密存储</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-dscmye" style="position:absolute;left:432px;top:3398px;width:280px;height:24px;z-index:3" data-mb-cid="llmVddy2iKfUt4y6B" data-mb-type="wRichText">关键节点留痕 · 操作可回溯审计</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-dscmye" style="position:absolute;left:752px;top:3398px;width:280px;height:24px;z-index:3" data-mb-cid="llmVddy2iK3GEyuay" data-mb-type="wRichText">人工可干预 · AI 结果需人工确认</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-dscmye" style="position:absolute;left:1072px;top:3398px;width:280px;height:24px;z-index:3" data-mb-cid="llmVddy2iL9KvIhXg" data-mb-type="wRichText">权限分级管控 · 案件按角色分配</div><div data-mb-cid="llmVddy2iL1GRteoP" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1qddv4i" style="position:absolute;left:112px;top:3540px;width:1216px;height:520px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:160px;top:3588px;width:480px;height:40px;z-index:3;color:#0B1F3A;font-family:PingFangSC;font-size:30px;font-weight:400;font-style:normal;line-height:40px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddy2iLzRDAu8w" data-mb-type="wRichText">预约产品演示</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:160px;top:3640px;width:460px;height:96px;z-index:3;color:#5B6B82;font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddy2iLGsChEG4" data-mb-type="wRichText">覆盖案卷管理、批量立案与律所定制系统三类需求，
+提交后由产品顾问一对一沟通，提供演示与方案评估。
+不做任何营销群发。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:160px;top:3770px;width:460px;height:24px;z-index:3;color:#2563EB;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:24px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iLKWyzDvY" data-mb-type="wRichText">工作日 9:00–19:00 · 微信同号 138 0000 0000</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:160px;top:3816px;width:460px;height:44px;z-index:3;color:#8A99AD;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="llmVddy2iLd9Z9h5o" data-mb-type="wRichText">信息仅用于本次产品沟通，不对外共享。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-k3qmf4" style="position:absolute;left:700px;top:3588px;width:236px;height:18px;z-index:3" data-mb-cid="llmVddy2iLTxCN6z1" data-mb-type="wRichText">您的称呼 *</div><div data-mb-cid="llmVddy2iLnmr4HHE" data-mb-type="wMTextInput" class="mb-tree-node mb-wMTextInput mb-s-19vbpez" style="position:absolute;left:700px;top:3612px;width:236px;height:48px;z-index:3"><input class="mb-form-control mb-s-1jxjm1j" type="text" value="请输入您的姓名或称呼" placeholder="" aria-label="称呼输入" style=""></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-k3qmf4" style="position:absolute;left:960px;top:3588px;width:376px;height:18px;z-index:3" data-mb-cid="llmVddy2iLiWDh26N" data-mb-type="wRichText">律所 / 机构名称 *</div><div data-mb-cid="llmVddy2iL4mrXhKp" data-mb-type="wMTextInput" class="mb-tree-node mb-wMTextInput mb-s-19vbpez" style="position:absolute;left:960px;top:3612px;width:376px;height:48px;z-index:3"><input class="mb-form-control mb-s-1jxjm1j" type="text" value="请输入所在律所或企业法务名称" placeholder="" aria-label="机构输入" style=""></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-k3qmf4" style="position:absolute;left:700px;top:3676px;width:300px;height:18px;z-index:3" data-mb-cid="llmVddy2iLQQwqlEg" data-mb-type="wRichText">联系电话 / 微信 *</div><div data-mb-cid="llmVddy2iLNxle19P" data-mb-type="wMTextInput" class="mb-tree-node mb-wMTextInput mb-s-19vbpez" style="position:absolute;left:700px;top:3700px;width:636px;height:48px;z-index:3"><input class="mb-form-control mb-s-1jxjm1j" type="tel" value="请输入手机号码（用于安排一对一演示）" placeholder="" aria-label="电话输入" style=""></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-k3qmf4" style="position:absolute;left:700px;top:3764px;width:300px;height:18px;z-index:3" data-mb-cid="llmVddy2iLmKSrQGS" data-mb-type="wRichText">感兴趣的产品 / 服务 *</div><button data-mb-cid="llmVddy2iLO0WLzsT" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left" style="position:absolute;left:700px;top:3944px;width:200px;height:50px;z-index:3;background:rgba(37,99,235,1);border-radius:10px;color:rgba(255,255,255,1);font-family:PingFangSC;font-size:15px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center;gap:4px;align-items:center;justify-content:center;text-align:center;padding:0px 0px 0px 0px;overflow:hidden" type="button" aria-label="提交预约"><div class="mb-rich-text mb-s-kaqo1v" style=""><p class="mb-rs-da01c7">提交预约</p></div></button><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:920px;top:3958px;width:400px;height:20px;z-index:3;color:#8A99AD;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iLmMWhYoz" data-mb-type="wRichText">我们将在 1 个工作日内与您联系</div><div data-mb-cid="llmVddy2iLIPe64FL" data-mb-type="wMTextarea" class="mb-tree-node mb-wMTextarea" style="position:absolute;left:700px;top:3840px;width:636px;height:88px;z-index:3;background:rgba(255,255,255,1);border-color:rgba(227,233,242,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:10px;color:rgba(16,28,46,1);font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:22px;letter-spacing:0px;text-decoration:none;align-items:flex-start;justify-content:center" hidden><div class="mb-textarea-wrapper"><textarea class="mb-textarea-control" style="padding:0px 0px;font-family:PingFangSC;font-size:14px;font-weight:400;line-height:22px;font-style:normal;color:rgba(91,107,130,1);letter-spacing:0px;text-decoration:none;text-align:center" placeholder="" aria-label="需求描述">如：月均批量案件量、主要案由、期望对接的法院立案地区</textarea></div></div><div data-mb-cid="llmVddy2iLXiw65ev" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:0px;top:4120px;width:1440px;height:180px;z-index:1;background:rgba(11,31,58,1);border-color:rgba(187,187,187,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:0px"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:4156px;width:140px;height:26px;z-index:3;color:#FFFFFF;font-family:PingFangSC;font-size:20px;font-weight:400;font-style:normal;line-height:26px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iL2aI30Lg" data-mb-type="wRichText">律智科技</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:4188px;width:420px;height:18px;z-index:3;color:#7C93B4;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:18px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iLWRLKFql" data-mb-type="wRichText">法律科技研发团队 · AI &amp; Agent Skills</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-right" style="position:absolute;left:800px;top:4160px;width:500px;height:20px;z-index:3;color:#A9BBD4;font-family:PingFangSC;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:right;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-end;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iL2IIHdyS" data-mb-type="wRichText">核心产品　技术与 AI 能力　定制案例　关于团队</div><div data-mb-cid="llmVddy2iLtTnqgQV" data-mb-type="wRect" class="mb-tree-node mb-wRect" style="position:absolute;left:112px;top:4232.5px;width:1216px;height:1px;z-index:2;background:rgba(255,255,255,0.122);border-color:rgba(187,187,187,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:0px"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:112px;top:4248px;width:700px;height:18px;z-index:3;color:#6C82A0;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:18px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iLcEKxQxY" data-mb-type="wRichText">© 2025 律智科技 · 案例数据已脱敏 · 仅用于产品演示</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-right" style="position:absolute;left:1000px;top:4248px;width:328px;height:18px;z-index:3;color:#6C82A0;font-family:PingFangSC;font-size:12px;font-weight:400;font-style:normal;line-height:18px;letter-spacing:0px;text-align:right;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-end;justify-content:center;white-space:pre" data-mb-cid="llmVddy2iLWecGIbS" data-mb-type="wRichText">京ICP备 000000 号</div><div data-mb-cid="llmVddzC9fWJonKyu" data-mb-type="wAndroidCB" class="mb-tree-node mb-wAndroidCB" style="position:absolute;left:700px;top:3797px;width:18px;height:18px;z-index:4" hidden><label class="mb-Android-Check"><input type="checkbox"><span class="mb-CheckState" aria-hidden="true"></span><span class="mb-control-label">选项1框</span></label></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-29v9s5" style="position:absolute;left:721px;top:3796px;width:110px;height:20px;z-index:4" data-mb-cid="llmVddzC9fEDeNKlY" data-mb-type="wRichText">律所案卷管理系统</div><div data-mb-cid="llmVddzC9fCEARua8" data-mb-type="wAndroidCB" class="mb-tree-node mb-wAndroidCB" style="position:absolute;left:850px;top:3797px;width:18px;height:18px;z-index:4" hidden><label class="mb-Android-Check"><input type="checkbox"><span class="mb-CheckState" aria-hidden="true"></span><span class="mb-control-label">选项2框</span></label></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-29v9s5" style="position:absolute;left:873px;top:3796px;width:70px;height:20px;z-index:4" data-mb-cid="llmVddzC9fXX08xIx" data-mb-type="wRichText">立案机器人</div><div data-mb-cid="llmVddzC9fj1x3mYy" data-mb-type="wAndroidCB" class="mb-tree-node mb-wAndroidCB" style="position:absolute;left:963px;top:3797px;width:18px;height:18px;z-index:4" hidden><label class="mb-Android-Check"><input type="checkbox"><span class="mb-CheckState" aria-hidden="true"></span><span class="mb-control-label">选项3框</span></label></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-29v9s5" style="position:absolute;left:984px;top:3796px;width:110px;height:20px;z-index:4" data-mb-cid="llmVddzC9f9tgFPzE" data-mb-type="wRichText">律所系统定制开发</div><div data-mb-cid="llmVddzC9f1DFI82s" data-mb-type="wAndroidCB" class="mb-tree-node mb-wAndroidCB" style="position:absolute;left:1113px;top:3797px;width:18px;height:18px;z-index:4" hidden><label class="mb-Android-Check"><input type="checkbox"><span class="mb-CheckState" aria-hidden="true"></span><span class="mb-control-label">选项4框</span></label></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-29v9s5" style="position:absolute;left:1129px;top:3796px;width:120px;height:20px;z-index:4" data-mb-cid="llmVddzC9fkAVPveU" data-mb-type="wRichText">了解全部产品方案</div></div></div></div><div data-mb-cid="llmVddya3jrfDpOFy" data-mb-type="rResCanvas" class="mb-tree-node mb-rResCanvas mb-route-canvas mb-s-1khryo6" style="position:absolute;left:0;top:0;width:1440px;height:2250px;z-index:2" data-mb-route="#%E6%A1%88%E5%8D%B7%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E8%AF%A6%E6%83%85"><div class="mb-canvas-viewport mb-s-xhz3e3" style=""><div class="mb-container-content mb-isClipContent mb-s-xhz3e3" style=""><div data-mb-cid="llmVddya3j8g6EAT4" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1nnjekv" style="position:absolute;left:0px;top:0px;width:1440px;height:620px;z-index:1"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-nk24j6" style="position:absolute;left:112px;top:96px;width:160px;height:20px;z-index:5" data-mb-cid="llmVddya3jkIpLEW8" data-mb-type="wRichText">返回首页</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-165hl3i" style="position:absolute;left:112px;top:142px;width:340px;height:20px;z-index:5" data-mb-cid="llmVddya3jfE5AMSv" data-mb-type="wRichText">标准 SaaS 产品</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-reslxj" style="position:absolute;left:112px;top:186px;width:720px;height:56px;z-index:5" data-mb-cid="llmVddya3jh9h0L4Q" data-mb-type="wRichText">律所案卷管理系统</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-mxyrcu" style="position:absolute;left:112px;top:272px;width:620px;height:32px;z-index:5" data-mb-cid="llmVddya3jCzZA9OR" data-mb-type="wRichText">案卷归档、要素提取与批量出文，一个工作台完成</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-ac36i0" style="position:absolute;left:112px;top:326px;width:600px;height:52px;z-index:5" data-mb-cid="llmVddya3jElZhhlP" data-mb-type="wRichText">面向律所内勤文员与行政团队，把散乱的卷宗材料变成结构化案件数据，
+再基于核对后的数据批量生成标准诉讼文书。</div><button data-mb-cid="llmVddya3jNvvO6bz" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-1dmq17g" style="position:absolute;left:112px;top:415px;width:180px;height:50px;z-index:5" type="button" aria-label="申请试用"><div class="mb-rich-text mb-s-kaqo1v" style=""><p class="mb-rs-da01c7">申请试用</p></div></button><button data-mb-cid="llmVddya3jYwfdhGf" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-nqxmzq" style="position:absolute;left:348px;top:415px;width:160px;height:50px;z-index:5" type="button" aria-label="预约演示"><div class="mb-rich-text mb-s-114eowa" style=""><p class="mb-rs-da01c7">预约演示</p></div></button><div data-mb-cid="llmVddya3jWasK3RZ" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1picl6m" style="position:absolute;left:780px;top:150px;width:548px;height:420px;z-index:3"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1vwg0yz" style="position:absolute;left:810px;top:173px;width:300px;height:22px;z-index:4" data-mb-cid="llmVddya3jBloAhd5" data-mb-type="wRichText">案卷工作台 · 今日待办 12</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1w3tzsq" style="position:absolute;left:824px;top:230px;width:460px;height:50px;z-index:4" data-mb-cid="llmVddya3jT60G3RG" data-mb-type="wRichText">（2024）京0105民初 1287 号
+要素：12 项 · 原文已核对</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1w3tzsq" style="position:absolute;left:824px;top:300px;width:460px;height:50px;z-index:4" data-mb-cid="llmVddya3jJ3dFzXZ" data-mb-type="wRichText">（2024）沪0115民初 0932 号
+起诉书已生成 · 待复核</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1w3tzsq" style="position:absolute;left:824px;top:370px;width:460px;height:50px;z-index:4" data-mb-cid="llmVddya3jMc0Bx3H" data-mb-type="wRichText">（2024）粤0304民初 4415 号
+材料上传中 · 6/8 份</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-17wo2nr" style="position:absolute;left:824px;top:452px;width:460px;height:20px;z-index:4" data-mb-cid="llmVddya3jpuiVeSz" data-mb-type="wRichText">批量文书生成 128 份 · 完成率 100%</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-5j9wyq" style="position:absolute;left:112px;top:680px;width:720px;height:40px;z-index:5" data-mb-cid="llmVddya3jl1uY0UU" data-mb-type="wRichText">常见困扰与系统解法</div><div data-mb-cid="llmVddya3jxxLuX3n" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-zkozj3" style="position:absolute;left:112px;top:740px;width:588px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-ksciyf" style="position:absolute;left:82px;top:756px;width:460px;height:24px;z-index:3" data-mb-cid="llmVddya3jKypV32S" data-mb-type="wRichText">传统方式</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-tkk9tl" style="position:absolute;left:82px;top:825px;width:460px;height:110px;z-index:3" data-mb-cid="llmVddya3jd83Ih01" data-mb-type="wRichText">人工逐案抄录当事人与标的，重复录入易出错
+材料散落在本地文件夹，查找与交接困难
+起诉书套模板逐份修改，批量案件耗时数天</div><div data-mb-cid="llmVddya3jaIFvIJM" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-q8srpp" style="position:absolute;left:740px;top:740px;width:588px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-fn44nj" style="position:absolute;left:702px;top:756px;width:460px;height:24px;z-index:3" data-mb-cid="llmVddya3jL22G2ht" data-mb-type="wRichText">系统解法</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-10jgat1" style="position:absolute;left:702px;top:825px;width:460px;height:110px;z-index:3" data-mb-cid="llmVddya3jHRvanme" data-mb-type="wRichText">多格式案卷上传后自动结构化归档
+AI 提取要素并直连原件位置，人工秒级核验
+套用律所模板，一键批量生成起诉书</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1lctoup" style="position:absolute;left:112px;top:1012px;width:700px;height:36px;z-index:5" data-mb-cid="llmVddya3jgVz4cpU" data-mb-type="wRichText">核心功能拆解</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1102px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddya3jVLebVfc" data-mb-type="wRichText">01 极速建案与归档</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1136px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddya3jOadofCc" data-mb-type="wRichText">支持 PDF、图片、扫描件批量上传，自动拆分并结构化整理。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1212px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddya3jv9m8HiV" data-mb-type="wRichText">02 关键要素自动提取</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1246px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddya3jBBkKDEj" data-mb-type="wRichText">识别当事人、标的金额、时间线等核心信息，减少手动抄录。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1322px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddya3jVw8dz8Z" data-mb-type="wRichText">03 原文溯源核对</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1356px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddya3jVTgJozc" data-mb-type="wRichText">提取结果关联原件位置，人工对照核验，避免 AI 误读。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1432px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddya3jkE0GTN4" data-mb-type="wRichText">04 批量文书生成</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1466px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddya3jwk14MLT" data-mb-type="wRichText">基于核对数据与律所模板，一键生成起诉书、证据清单等材料。</div><div data-mb-cid="llmVddya3jcMuG8TG" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1nnjekv" style="position:absolute;left:0px;top:1560px;width:1440px;height:240px;z-index:1"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1sm4tp5" style="position:absolute;left:112px;top:1577px;width:500px;height:30px;z-index:5" data-mb-cid="llmVddya3jxAQQ6p" data-mb-type="wRichText">交付与部署</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1605px;width:360px;height:90px;z-index:3" data-mb-cid="llmVddya3jNrfv7sA" data-mb-type="wRichText">SaaS 开通
+标准版 3 个工作日上线，含初始化配置</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:512px;top:1605px;width:360px;height:90px;z-index:3" data-mb-cid="llmVddya3jmthc1NT" data-mb-type="wRichText">模板定制
+按律所文书格式配置起诉书与证据清单模板</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:912px;top:1605px;width:360px;height:90px;z-index:3" data-mb-cid="llmVddya3jo2TuKGF" data-mb-type="wRichText">培训支持
+为文员与行政团队提供 1 次线上培训</div><div data-mb-cid="llmVddya3jefZsCG1" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1qddv4i" style="position:absolute;left:112px;top:1860px;width:1216px;height:260px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-12ujnyt" style="position:absolute;left:160px;top:1884px;width:480px;height:32px;z-index:3" data-mb-cid="llmVddya3jItXaDR5" data-mb-type="wRichText">把案卷整理交给系统</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-3ztep2" style="position:absolute;left:160px;top:1936px;width:460px;height:24px;z-index:3" data-mb-cid="llmVddya3jcpmWJdL" data-mb-type="wRichText">预约演示，用一批真实案件验证提取与出文效果。</div><button data-mb-cid="llmVddya3jFBUERbe" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-1jggp" style="position:absolute;left:160px;top:1986px;width:200px;height:48px;z-index:3" type="button" aria-label="预约产品演示"><div class="mb-rich-text mb-s-1vph1z8" style=""><p class="mb-rs-da01c7">预约产品演示</p></div></button><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-13z5vpr" style="position:absolute;left:112px;top:2171px;width:700px;height:18px;z-index:3" data-mb-cid="llmVddya3jRoQc9SE" data-mb-type="wRichText">© 律智科技 · 案例数据已脱敏 · 仅用于产品演示</div></div></div></div><div data-mb-cid="llmVdddy2iLwMzE1YN" data-mb-type="rResCanvas" class="mb-tree-node mb-rResCanvas mb-route-canvas mb-s-1khryo6" style="position:absolute;left:0;top:0;width:1440px;height:2250px;z-index:3" data-mb-route="#%E7%AB%8B%E6%A1%88%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%AF%A6%E6%83%85"><div class="mb-canvas-viewport mb-s-xhz3e3" style=""><div class="mb-container-content mb-isClipContent mb-s-xhz3e3" style=""><div data-mb-cid="llmVdddy2iLCNqaEwR" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1nnjekv" style="position:absolute;left:0px;top:0px;width:1440px;height:620px;z-index:1"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-nk24j6" style="position:absolute;left:112px;top:96px;width:160px;height:20px;z-index:5" data-mb-cid="llmVdddy2iLVXcfkJb" data-mb-type="wRichText">返回首页</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-165hl3i" style="position:absolute;left:112px;top:142px;width:340px;height:20px;z-index:5" data-mb-cid="llmVddyo99eXdtGdO" data-mb-type="wRichText">半标准化部署</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-reslxj" style="position:absolute;left:112px;top:186px;width:720px;height:56px;z-index:5" data-mb-cid="llmVddyo99fdOH5gk" data-mb-type="wRichText">立案机器人</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-mxyrcu" style="position:absolute;left:112px;top:272px;width:620px;height:32px;z-index:5" data-mb-cid="llmVddyo99xYFyuYp" data-mb-type="wRichText">自动批量立案、状态巡检与 AI 案件分析</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-ac36i0" style="position:absolute;left:112px;top:326px;width:600px;height:52px;z-index:5" data-mb-cid="llmVddyo99Jtkh8J1" data-mb-type="wRichText">面向主办律师与批量案件立案专员，把重复的网申填报交给机器人，
+把法院状态与驳回异常变成可追踪的任务。</div><button data-mb-cid="llmVddyo99d3j6GoJ" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-1dmq17g" style="position:absolute;left:112px;top:415px;width:180px;height:50px;z-index:5" type="button" aria-label="预约演示"><div class="mb-rich-text mb-s-kaqo1v" style=""><p class="mb-rs-da01c7">预约演示</p></div></button><button data-mb-cid="llmVddyo99RkNkpJ6" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-nqxmzq" style="position:absolute;left:338px;top:415px;width:180px;height:50px;z-index:5" type="button" aria-label="咨询定制方案"><div class="mb-rich-text mb-s-114eowa" style=""><p class="mb-rs-da01c7">咨询定制方案</p></div></button><div data-mb-cid="llmVddyo99ieUMBS6" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1picl6m" style="position:absolute;left:780px;top:150px;width:548px;height:420px;z-index:3"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1vwg0yz" style="position:absolute;left:810px;top:173px;width:300px;height:22px;z-index:4" data-mb-cid="llmVddyo991XgLwGm" data-mb-type="wRichText">立案任务看板 · 今日 36 件</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1w3tzsq" style="position:absolute;left:824px;top:230px;width:460px;height:50px;z-index:4" data-mb-cid="llmVddyo99XToP97V" data-mb-type="wRichText">批量立案 · 京0105 批 12 件
+提交成功 10 · 待补正 2</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1w3tzsq" style="position:absolute;left:824px;top:300px;width:460px;height:50px;z-index:4" data-mb-cid="llmVddyo99KQJz1gD" data-mb-type="wRichText">状态巡检 · 09:30
+同步 24 件 · 无异常</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1w3tzsq" style="position:absolute;left:824px;top:370px;width:460px;height:50px;z-index:4" data-mb-cid="llmVddyo99cMPc8B0" data-mb-type="wRichText">驳回处理 · 粤0304 批 4 件
+已生成补正材料 · 待确认</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-17wo2nr" style="position:absolute;left:824px;top:452px;width:460px;height:20px;z-index:4" data-mb-cid="llmVddyo99455zo71" data-mb-type="wRichText">今日自动立案 36 件 · 平均 2 分钟/件</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-5j9wyq" style="position:absolute;left:112px;top:680px;width:720px;height:40px;z-index:5" data-mb-cid="llmVddyo995qfj3SE" data-mb-type="wRichText">常见困扰与系统解法</div><div data-mb-cid="llmVddyo99N84mcsN" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-zkozj3" style="position:absolute;left:112px;top:740px;width:588px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-ksciyf" style="position:absolute;left:82px;top:756px;width:460px;height:24px;z-index:3" data-mb-cid="llmVddyo99A38zIhH" data-mb-type="wRichText">人工操作</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-tkk9tl" style="position:absolute;left:82px;top:825px;width:460px;height:110px;z-index:3" data-mb-cid="llmVddyo996AXuLhj" data-mb-type="wRichText">逐案登录法院网站重复填报，耗时且易漏项
+每天手动刷新页面查状态，驳回通知容易遗漏
+补正材料靠人工跟进，进度无法统一查看</div><div data-mb-cid="llmVddyo99hp0JWMw" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-q8srpp" style="position:absolute;left:740px;top:740px;width:588px;height:240px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-fn44nj" style="position:absolute;left:702px;top:756px;width:460px;height:24px;z-index:3" data-mb-cid="llmVddyo994CZmDbK" data-mb-type="wRichText">机器人流程</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-10jgat1" style="position:absolute;left:702px;top:825px;width:460px;height:110px;z-index:3" data-mb-cid="llmVddyo99Z9BR4ny" data-mb-type="wRichText">材料包导入后自动完成网申填报与批量提交
+定时巡检法院立案状态，异常即时预警
+驳回自动触发补正流程并留痕</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1lctoup" style="position:absolute;left:112px;top:1012px;width:700px;height:36px;z-index:5" data-mb-cid="llmVddyo99TW6yDEs" data-mb-type="wRichText">核心功能拆解</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1102px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddyo99Ih6r6y6" data-mb-type="wRichText">01 自动批量立案</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1136px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddyo99w1TwHsX" data-mb-type="wRichText">材料整理完成后自动填报与提交，支持多法院规则适配。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1212px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddyo99yUmWI0Q" data-mb-type="wRichText">02 立案状态定时巡检</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1246px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddyo99n2Nu9jC" data-mb-type="wRichText">定时同步法院立案进度，异常状态自动预警。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1322px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddyo99asPKcQB" data-mb-type="wRichText">03 驳回自动处理</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1356px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddyo9AdIt9AeL" data-mb-type="wRichText">按预设流程补正材料，生成处理记录与提醒。</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-kjfknk" style="position:absolute;left:112px;top:1432px;width:520px;height:26px;z-index:3" data-mb-cid="llmVddyo9AADj1I22" data-mb-type="wRichText">04 AI Agent Skills 案件分析</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1466px;width:1100px;height:40px;z-index:3" data-mb-cid="llmVddyo9AR06pqdE" data-mb-type="wRichText">案情梳理、管辖与诉讼请求分析，辅助律师判断。</div><div data-mb-cid="llmVddyo9AN2QpmSw" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1nnjekv" style="position:absolute;left:0px;top:1560px;width:1440px;height:240px;z-index:1"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1sm4tp5" style="position:absolute;left:112px;top:1577px;width:500px;height:30px;z-index:5" data-mb-cid="llmVddyo9AFAr8lBa" data-mb-type="wRichText">交付与部署</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:112px;top:1605px;width:360px;height:90px;z-index:3" data-mb-cid="llmVddyo9API91AbO" data-mb-type="wRichText">SaaS 开通
+标准流程 5 个工作日上线，含法院规则配置</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:512px;top:1605px;width:360px;height:90px;z-index:3" data-mb-cid="llmVddyo9Akknq9th" data-mb-type="wRichText">流程配置
+按地区法院规则与律所习惯调整参数</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-m6v05n" style="position:absolute;left:912px;top:1605px;width:360px;height:90px;z-index:3" data-mb-cid="llmVddyo9AtNHI24C" data-mb-type="wRichText">培训支持
+为立案专员提供操作培训与试运行陪跑</div><div data-mb-cid="llmVddyo9AcrsUmD1" data-mb-type="wRect" class="mb-tree-node mb-wRect mb-s-1qddv4i" style="position:absolute;left:112px;top:1860px;width:1216px;height:260px;z-index:2"></div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-12ujnyt" style="position:absolute;left:160px;top:1884px;width:480px;height:32px;z-index:3" data-mb-cid="llmVddyo9AMqC09KS" data-mb-type="wRichText">把重复立案交给机器人</div><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-3ztep2" style="position:absolute;left:160px;top:1936px;width:460px;height:24px;z-index:3" data-mb-cid="llmVddyo9ALuwZDDs" data-mb-type="wRichText">预约演示，用一批在办案件验证立案与巡检流程。</div><button data-mb-cid="llmVddyo9AkGQbxag" data-mb-type="wButton" class="mb-tree-node mb-wButton mb-wrapper mb-button-wrapper mb-icon-left mb-s-1jggp" style="position:absolute;left:160px;top:1986px;width:200px;height:48px;z-index:3" type="button" aria-label="预约演示"><div class="mb-rich-text mb-s-1vph1z8" style=""><p class="mb-rs-da01c7">预约演示</p></div></button><div class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-13z5vpr" style="position:absolute;left:112px;top:2171px;width:700px;height:18px;z-index:3" data-mb-cid="llmVddyo9AHZLsWEd" data-mb-type="wRichText">© 律智科技 · 案例数据已脱敏 · 仅用于产品演示</div></div></div></div></main><div class="mb-runtime-overlay-root" aria-live="polite"></div></div><script data-mb-page-directory-runtime>(function () {
+  var overview = !!document.querySelector('.mb-document[data-mb-overview="true"]')
+  var routes = Array.from(document.querySelectorAll('.mb-route-canvas')).map(function (canvas) {
+    var route = canvas.dataset.mbRoute || ''
+    var name = route.replace(/^#/, '')
+    try { name = decodeURIComponent(name) } catch (_error) {}
+    var page = canvas.closest('.mb-page')
+    return { route: route, name: name || route, pageId: page && page.id }
+  })
+  var directory = document.createElement('nav')
+  directory.className = 'mb-page-directory'
+  directory.setAttribute('aria-label', '页面目录')
+  var details = document.createElement('details')
+  details.className = 'mb-page-directory-details'
+  details.open = true
+  var summary = document.createElement('summary')
+  summary.className = 'mb-page-directory-title'
+  summary.title = '折叠或展开页面目录'
+  summary.innerHTML = '<span class="mb-page-directory-label">页面</span>' +
+    '<span class="mb-page-directory-count"><span class="mb-page-directory-current">1</span>' +
+    '<span class="mb-page-directory-separator">/</span><span class="mb-page-directory-total">' +
+    routes.length + '</span></span>'
+  var list = document.createElement('div')
+  list.className = 'mb-page-directory-list'
+  routes.forEach(function (route, index) {
+    var link = document.createElement('button')
+    link.type = 'button'
+    link.className = 'mb-page-directory-link'
+    link.dataset.mbRoute = route.route
+    if (overview && route.pageId) link.dataset.mbOverviewPageId = route.pageId
+    var number = document.createElement('span')
+    number.className = 'mb-page-directory-index'
+    number.textContent = String(index + 1)
+    var name = document.createElement('span')
+    name.className = 'mb-page-directory-name'
+    name.textContent = route.name
+    link.append(number, name)
+    list.appendChild(link)
+  })
+  details.append(summary, list)
+  directory.appendChild(details)
+  ;(document.querySelector('.mb-document') || document.body).appendChild(directory)
+  document.querySelectorAll('.mb-page-directory').forEach(function (directory) {
+    var details = directory.querySelector('.mb-page-directory-details')
+    var handle = directory.querySelector('.mb-page-directory-title')
+    if (!details || !handle) return
+    var drag
+    var suppressClick = false
+    function syncCollapsed() {
+      directory.classList.toggle('mb-collapsed', !details.open)
+    }
+    function clampPosition() {
+      if (!directory.style.left) return
+      var rect = directory.getBoundingClientRect()
+      directory.style.left = Math.max(0, Math.min(
+        window.innerWidth - rect.width, rect.left
+      )) + 'px'
+      directory.style.top = Math.max(0, Math.min(
+        window.innerHeight - rect.height, rect.top
+      )) + 'px'
+    }
+    details.addEventListener('toggle', function () {
+      syncCollapsed()
+      requestAnimationFrame(clampPosition)
+    })
+    handle.addEventListener('pointerdown', function (event) {
+      if (event.button !== 0) return
+      var rect = directory.getBoundingClientRect()
+      drag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        left: rect.left,
+        top: rect.top,
+        moved: false
+      }
+      try { handle.setPointerCapture(event.pointerId) } catch (_error) {}
+    })
+    handle.addEventListener('pointermove', function (event) {
+      if (!drag || drag.pointerId !== event.pointerId) return
+      var dx = event.clientX - drag.startX
+      var dy = event.clientY - drag.startY
+      if (!drag.moved && Math.max(Math.abs(dx), Math.abs(dy)) < 3) return
+      drag.moved = true
+      var left = Math.max(0, Math.min(
+        window.innerWidth - directory.offsetWidth, drag.left + dx
+      ))
+      var top = Math.max(0, Math.min(
+        window.innerHeight - directory.offsetHeight, drag.top + dy
+      ))
+      directory.style.left = left + 'px'
+      directory.style.top = top + 'px'
+      directory.style.right = 'auto'
+      event.preventDefault()
+    })
+    function finishDrag(event) {
+      if (!drag || drag.pointerId !== event.pointerId) return
+      suppressClick = drag.moved
+      drag = undefined
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId)
+      setTimeout(function () { suppressClick = false })
+    }
+    handle.addEventListener('pointerup', finishDrag)
+    handle.addEventListener('pointercancel', finishDrag)
+    handle.addEventListener('click', function (event) {
+      if (suppressClick) event.preventDefault()
+    })
+    window.addEventListener('resize', clampPosition)
+    syncCollapsed()
+  })
+})()
+//# sourceURL=flat2code-page-directory-runtime.js</script><script data-mb-overview-directory>(function () {
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('[data-mb-overview-page-id]')
+    if (!button) return
+    var page = document.getElementById(button.dataset.mbOverviewPageId)
+    if (page) page.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+})()
+//# sourceURL=flat2code-overview-directory.js</script></body></html>

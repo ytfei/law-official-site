@@ -1,0 +1,51 @@
+---
+import PageLayout from './PageLayout.astro';
+import Container from '../components/layout/Container.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  updatedAt: string;
+  toc?: { slug: string; text: string }[];
+}
+
+const { title, description, updatedAt, toc = [] } = Astro.props;
+---
+
+<PageLayout title={title} description={description}>
+  <div class="bg-surface-alt pb-16 pt-8 md:pt-10">
+    <Container>
+      <p class="eyebrow text-brand">法律条款</p>
+      <h1 class="h2 mt-3 text-ink">{title}</h1>
+      <p class="body-sm mt-3 text-muted">生效日期：{updatedAt}</p>
+    </Container>
+  </div>
+
+  <Container class="py-12 md:py-16">
+    <div class="lg:grid lg:grid-cols-[220px_minmax(0,720px)] lg:gap-16">
+      {
+        toc.length > 0 && (
+          <nav class="mb-8 hidden h-fit lg:sticky lg:top-24 lg:mb-0 lg:block" aria-label="本页目录">
+            <p class="text-[13px] leading-5 text-ink">本页目录</p>
+            <ul class="mt-4 space-y-2.5 border-l border-line pl-4">
+              {toc.map((item) => (
+                <li>
+                  <a
+                    href={`#${item.slug}`}
+                    class="block text-[13px] leading-5 text-body-soft no-underline transition hover:text-brand"
+                  >
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      <article class="prose-lite max-w-[720px]">
+        <slot />
+      </article>
+    </div>
+  </Container>
+</PageLayout>

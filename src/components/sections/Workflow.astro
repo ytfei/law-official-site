@@ -1,0 +1,57 @@
+---
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import SectionHeading from '../layout/SectionHeading.astro';
+
+const steps = [
+  {
+    no: '01',
+    title: '收案建档',
+    product: '案卷系统',
+    desc: '文员上传卷宗，AI 自动提取当事人、标的与时间线，并对照原件核验。',
+  },
+  {
+    no: '02',
+    title: '批量出文',
+    product: '案卷系统',
+    desc: '一键生成起诉书、证据清单等立案材料，模板可按律所习惯配置。',
+  },
+  {
+    no: '03',
+    title: '自动批量立案',
+    product: '立案机器人',
+    desc: '材料包直连，自动完成网上立案填报与批量提交。',
+  },
+  {
+    no: '04',
+    title: '状态监控与 AI 分析',
+    product: '立案机器人',
+    desc: '定时巡检法院状态，自动处理驳回异常，AI Skills 辅助案件分析。',
+  },
+];
+---
+
+<Section tone="surface-alt">
+  <Container>
+    <SectionHeading
+      eyebrow="全链路业务闭环"
+      title="两个产品协同，形成 1 + 1 > 2 的案件作业链"
+      description="同一批案件数据在系统间流转，无需重复录入与二次核对"
+    />
+
+    <ol class="mt-10 grid gap-6 sm:grid-cols-2 xl:mt-12 xl:grid-cols-4">
+      {
+        steps.map((step) => (
+          <li class="card flex flex-col p-6">
+            <span class="text-[26px] leading-[30px] text-brand [font-variant-numeric:tabular-nums]">
+              {step.no}
+            </span>
+            <h3 class="h5 mt-4 text-ink">{step.title}</h3>
+            <p class="mt-1 text-[11px] leading-5 text-brand">{step.product}</p>
+            <p class="body-sm mt-3 text-body-soft">{step.desc}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</Section>

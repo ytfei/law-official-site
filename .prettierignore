@@ -1,0 +1,6 @@
+dist/
+node_modules/
+.astro/
+shots/
+docs/prototype/
+pnpm-lock.yaml

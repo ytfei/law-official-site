@@ -1,0 +1,67 @@
+---
+import Button from '../ui/Button.astro';
+import CaseWorkbench from '../mock/CaseWorkbench.astro';
+
+const copy = {
+  badge: '专注法律科技研发 · AI & Agent Skills 驱动',
+  title: '用 AI 与自动化智能体',
+  titleSecond: '重塑律所案件管理与批量诉讼效率',
+  description:
+    '我们是专注于律师服务的专业研发团队。深度融合大模型与 Agent Skills 技术，打造从案卷要素提取、批量文书生成到自动批量立案的全流程效率工具，助力律所降本增效。',
+  primary: { label: '预约产品演示', href: '/demo' },
+  secondary: { label: '探索核心产品', href: '/products' },
+  trust: '已服务 12+ 律所团队 · 覆盖 8 个省市法院立案规则 · 批量立案效率平均提升 70%',
+};
+---
+
+<section class="relative overflow-hidden bg-navy text-white">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-[130px] right-[-80px] h-[420px] w-[420px] rounded-full bg-brand/20 md:h-[560px] md:w-[560px] xl:right-[-40px] xl:h-[640px] xl:w-[640px]"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -left-[140px] top-[420px] h-[260px] w-[260px] rounded-full bg-[rgba(14,165,233,0.10)] xl:left-[-120px] xl:top-[510px] xl:h-[360px] xl:w-[360px]"
+  >
+  </div>
+
+  <div
+    class="container-site relative pb-16 pt-[120px] md:pb-20 md:pt-[150px] xl:grid xl:grid-cols-[minmax(0,1fr)_556px] xl:items-center xl:gap-8 xl:pb-24 xl:pt-[168px]"
+  >
+    <div class="max-w-[660px]">
+      <p
+        class="inline-flex h-9 items-center rounded-full bg-white/10 px-5 text-[13px] leading-5 text-on-dark-4"
+      >
+        {copy.badge}
+      </p>
+
+      <h1 class="h1 mt-7 text-balance text-white xl:text-[40px] xl:leading-[56px]">
+        {copy.title}
+        <br />
+        重塑律所案件管理<br class="sm:hidden" />与批量诉讼效率
+      </h1>
+
+      <p class="body-lg mt-9 max-w-[640px] text-on-dark-2 md:mt-11">
+        {copy.description}
+      </p>
+
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row md:mt-10">
+        <Button href={copy.primary.href} size="lg" class="w-full sm:w-[236px]">
+          {copy.primary.label}
+        </Button>
+        <Button href={copy.secondary.href} variant="on-dark" size="lg" class="w-full sm:w-[210px]">
+          {copy.secondary.label}
+        </Button>
+      </div>
+
+      <p class="mt-10 text-[13px] leading-[22px] text-on-dark-3 md:mt-14">
+        {copy.trust}
+      </p>
+    </div>
+
+    <div class="relative mt-12 xl:mt-0">
+      <CaseWorkbench />
+    </div>
+  </div>
+</section>

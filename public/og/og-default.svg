@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1F3A"/>
+      <stop offset="1" stop-color="#12294A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2563EB" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1010" cy="120" r="300" fill="url(#glow)"/>
+
+  <g transform="translate(80 74)">
+    <rect width="44" height="44" rx="11" fill="#2563EB"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+      <path d="M16 6v20"/>
+      <path d="M10 10.5h12"/>
+      <path d="m10 10.5-3.4 7.6h6.8L10 10.5Z"/>
+      <path d="m22 10.5-3.4 7.6h6.8L22 10.5Z"/>
+    </g>
+    <text x="62" y="31" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" letter-spacing="2">律智科技</text>
+  </g>
+
+  <text x="80" y="290" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="54" font-weight="500">
+    用 AI 与自动化智能体
+  </text>
+  <text x="80" y="360" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="54" font-weight="500">
+    重塑律所案件管理与批量诉讼效率
+  </text>
+
+  <text x="80" y="440" fill="#A9BBD4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24">
+    案卷归档 · 要素提取 · 批量出文 · 自动立案
+  </text>
+
+  <g transform="translate(80 500)">
+    <rect width="176" height="48" rx="12" fill="#2563EB"/>
+    <text x="88" y="30" fill="#FFFFFF" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17">预约产品演示</text>
+  </g>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1">
+    <path d="M760 380h360"/>
+    <path d="M760 420h360"/>
+    <path d="M760 460h360"/>
+  </g>
+</svg>

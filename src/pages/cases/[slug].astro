@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Container from '../../components/layout/Container.astro';
+import Section from '../../components/layout/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Button from '../../components/ui/Button.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases', ({ data }) => !data.draft);
+  return cases.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const c = entry.data;
+const { Content } = await render(entry);
+---
+
+<PageLayout
+  title={c.seo?.title ?? c.title}
+  description={c.seo?.description ?? c.summary}
+  schemas={[
+    breadcrumbSchema([
+      { name: '首页', path: '/' },
+      { name: '定制案例', path: '/cases' },
+      { name: c.title, path: `/cases/${c.slug}` },
+    ]),
+  ]}
+>
+  <section class="bg-surface-alt pb-12 pt-8 md:pb-16 md:pt-10">
+    <Container>
+      <Breadcrumb
+        items={[
+          { label: '首页', href: '/' },
+          { label: '定制案例', href: '/cases' },
+          { label: c.title },
+        ]}
+      />
+
+      <div class="mt-8 max-w-[820px]">
+        <div class="flex flex-wrap items-center gap-3">
+          <span
+            class="inline-flex h-6 items-center rounded-full bg-brand-soft px-3 text-xs leading-5 text-brand"
+          >
+            {c.scene}
+          </span>
+          <span class="caption text-muted">客户：{c.client}</span>
+        </div>
+        <h1 class="h1 mt-4 text-ink">{c.title}</h1>
+        <p class="body-lg mt-5 text-body-soft">{c.summary}</p>
+      </div>
+    </Container>
+  </section>
+
+  <Section>
+    <Container>
+      <div
+        class="grid gap-10 lg:grid-cols-[minmax(0,720px)_minmax(0,300px)] lg:justify-center lg:gap-24"
+      >
+        <article class="prose-lite">
+          <Content />
+        </article>
+
+        <aside class="h-fit rounded-card border border-line bg-surface p-6">
+          <p class="text-[14px] leading-6 text-ink">项目要点</p>
+          <ul class="mt-4 space-y-2.5">
+            {
+              c.highlights.map((item, index) => (
+                <li class="flex items-baseline gap-2.5 text-[13px] leading-6 text-body">
+                  <span class="text-[11px] text-brand [font-variant-numeric:tabular-nums]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-6 border-t border-line pt-5">
+            <Button href="/demo?intent=custom" size="sm" block>有类似需求</Button>
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </Section>
+
+  <Section tone="surface-alt" spacing="sm">
+    <Container>
+      <div
+        class="flex flex-col gap-6 rounded-panel border border-line bg-white p-7 shadow-panel md:flex-row md:items-center md:justify-between md:p-10"
+      >
+        <div class="max-w-[600px]">
+          <h2 class="h3 text-ink">想把这类系统用在自己的律所？</h2>
+          <p class="body-text mt-2.5 text-body-soft">
+            带上你现在的流程和工具，我们给出可行的系统边界与上线顺序。
+          </p>
+        </div>
+        <Button href="/demo?intent=custom" size="lg" class="shrink-0 md:w-[190px]">
+          联系技术顾问
+        </Button>
+      </div>
+    </Container>
+  </Section>
+</PageLayout>
