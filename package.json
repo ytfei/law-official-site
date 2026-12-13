@@ -14,8 +14,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",
-    "deploy": "astro build && pnpm dlx wrangler pages deploy",
-    "cf:preview": "astro build && pnpm dlx wrangler pages dev dist"
+    "deploy": "astro build && WRANGLER_HIDE_BANNER=true pnpm dlx wrangler pages deploy",
+    "cf:preview": "astro build && WRANGLER_HIDE_BANNER=true pnpm dlx wrangler pages dev dist"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

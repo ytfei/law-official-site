@@ -53,3 +53,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=law-official-site --branch=main --commit-dirty=true
+        env:
+          # wrangler 4.173+ 在 agent/CI 会话中每次都会打印 cf CLI 推荐横幅，官方关闭开关
+          WRANGLER_HIDE_BANNER: true

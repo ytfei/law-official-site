@@ -7,6 +7,9 @@ node_modules/
 # astro
 .astro/
 
+# cloudflare wrangler 本地运行产物
+.wrangler/
+
 # env
 .env
 .env.local

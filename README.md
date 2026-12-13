@@ -115,6 +115,16 @@ pnpm cf:preview  # 用 wrangler 的本地环境预览 dist（含 _headers 规则
 
 > 注意：CSP 中的 `script-src 'unsafe-inline'` 是因为 Astro 把本站约 4KB 的交互脚本直接内联进 HTML；如果后续脚本改为外链文件，可去掉该值收紧策略。
 
+### 关于 `cf` CLI 推荐横幅
+
+wrangler 4.173.0 起会把 Cloudflare 新的统一 CLI `cf`（2026-12-08 发布 1.0，官方推荐的默认 CLI）作为提示横幅打印；4.173.1 起在 agent/CI 会话中**每次调用都会显示**。这是提示不是错误，部署不受影响。对本站这种纯静态 Pages 项目没有迁移必要（`cf` 主要面向 Workers 与全平台资源管理）。
+
+官方关闭开关已内置：
+
+- `pnpm deploy` / `pnpm cf:preview` 脚本已带 `WRANGLER_HIDE_BANNER=true`
+- GitHub Actions 的 deploy 步骤已设置该环境变量
+- 手动跑 wrangler 时：`export WRANGLER_HIDE_BANNER=true`（或单次 `WRANGLER_HIDE_BANNER=true wrangler pages deploy dist`）
+
 ## 文档
 
 设计与实施方案见 `docs/`，入口为 [`docs/README.md`](./docs/README.md)。
