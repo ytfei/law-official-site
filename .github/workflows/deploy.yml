@@ -1,0 +1,55 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 同一时刻只保留一次生产部署，排队不取消，保证 main 的部署顺序
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # pnpm 版本读取 package.json 的 packageManager 字段（pnpm@12.23.0）
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm check
+
+      # PUBLIC_SITE_URL 建议配置为仓库 variable（Settings → Secrets and variables → Actions → Variables）
+      # 未配置时回退到 astro.config.mjs 中的 https://www.example.com
+      - name: Build
+        run: pnpm build
+        env:
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+
+      # 首次运行前需要：
+      # 1. 在 Cloudflare 创建 Pages 项目（名称同 wrangler.jsonc 的 name）
+      # 2. 配置 secrets：CLOUDFLARE_API_TOKEN（Cloudflare Pages: Edit）、CLOUDFLARE_ACCOUNT_ID
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=law-official-site --branch=main --commit-dirty=true

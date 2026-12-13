@@ -4,11 +4,12 @@
 
 ## 技术栈
 
-- pnpm 12 / Node 20+
-- Astro 5（`output: static`）
+- pnpm 12 / Node 22.23.4+（`.nvmrc` 锁定 24.22.1）
+- Astro 7（静态输出）
 - TypeScript（strict）
 - Tailwind CSS v4（`@theme` token）
 - 原生 TS 小岛：导航、表单校验、进入动效
+- 部署：Cloudflare Pages（见下文）
 
 ## 本地开发
 
@@ -44,17 +45,17 @@ src/
 
 ## 路由
 
-| 路径 | 说明 |
-| --- | --- |
-| `/` | 首页 |
-| `/products` | 产品总览 |
-| `/products/[slug]` | 产品详情（case-archive / filing-robot） |
-| `/technology` | 技术与 AI 能力 |
-| `/cases`、`/cases/[slug]` | 案例列表与详情 |
-| `/about` | 关于团队 |
-| `/demo`、`/demo/thanks` | 预约演示与感谢页（本期表单不提交） |
-| `/legal/[slug]` | 隐私政策 / 服务条款 |
-| `/404` | 404 |
+| 路径                      | 说明                                    |
+| ------------------------- | --------------------------------------- |
+| `/`                       | 首页                                    |
+| `/products`               | 产品总览                                |
+| `/products/[slug]`        | 产品详情（case-archive / filing-robot） |
+| `/technology`             | 技术与 AI 能力                          |
+| `/cases`、`/cases/[slug]` | 案例列表与详情                          |
+| `/about`                  | 关于团队                                |
+| `/demo`、`/demo/thanks`   | 预约演示与感谢页（本期表单不提交）      |
+| `/legal/[slug]`           | 隐私政策 / 服务条款                     |
+| `/404`                    | 404                                     |
 
 ## 上线前需要替换的参数
 
@@ -66,6 +67,53 @@ src/
 - `src/lib/schema.ts`：真实地址 / 电话 / 统一社会信用代码（当前已从 JSON-LD 中省略占位数据）
 
 表单本期只做校验与提示，不发起网络请求。未来接入时复用 `src/scripts/lead-form.ts` 中预留的提交位置。
+
+## 部署到 Cloudflare Pages
+
+产物是纯静态文件（`dist/`），不需要任何适配器。三种发布方式任选其一。
+
+### 方式 A · Git 集成（推荐）
+
+在 Cloudflare 控制台创建 Pages 项目并关联 Git 仓库，构建配置：
+
+| 项        | 值                                                                  |
+| --------- | ------------------------------------------------------------------- |
+| 构建命令  | `pnpm build`                                                        |
+| 输出目录  | `dist`                                                              |
+| Node 版本 | 由 `.nvmrc` 指定（当前 `24.22.1`），或在环境变量里设 `NODE_VERSION` |
+| 环境变量  | `PUBLIC_SITE_URL`（正式域名，上线时设置）                           |
+
+pnpm 版本由 `package.json` 的 `packageManager` 字段锁定（`pnpm@12.23.0`），Cloudflare 构建镜像会通过 corepack 读取。
+`pnpm-workspace.yaml` 中的 `onlyBuiltDependencies` 已放行 esbuild / sharp 的安装脚本，CI 上不会触发交互式确认。
+
+### 方式 B · GitHub Actions
+
+仓库已内置 `.github/workflows/deploy.yml`：push 到 `main` 时执行 `install → check → build → wrangler pages deploy`。
+
+首次使用前：
+
+1. 在 Cloudflare 创建 Pages 项目（与 `wrangler.jsonc` 的 `name` 一致：`law-official-site`）
+2. 在仓库配置 secrets：`CLOUDFLARE_API_TOKEN`（权限：Cloudflare Pages → Edit）、`CLOUDFLARE_ACCOUNT_ID`
+3. 建议配置 variable：`PUBLIC_SITE_URL`（不配置则回退 `example.com`）
+
+### 方式 C · 本地 CLI
+
+```bash
+pnpm deploy      # 构建 + wrangler pages deploy（首次会要求浏览器登录）
+pnpm cf:preview  # 用 wrangler 的本地环境预览 dist（含 _headers 规则）
+```
+
+### 已内置的 Pages 配置
+
+| 文件              | 作用                                                                                                                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/_headers` | 全站安全头（nosniff / Referrer-Policy / X-Frame-Options / HSTS / CSP）与缓存策略：`/_astro/*` 一年 immutable，og/favicon 一周，robots/sitemap 一小时 |
+| `wrangler.jsonc`  | Pages 项目名与输出目录，供 wrangler CLI 使用                                                                                                         |
+| `.nvmrc`          | 锁定 Node 版本（Astro 7 要求 ≥ 22.23.4）                                                                                                             |
+
+未匹配路径由 Pages 自动返回 `dist/404.html`（已生成）。绑定正式域名后在 Pages 的 Custom domains 添加，并把 `PUBLIC_SITE_URL` 更新为该域名。
+
+> 注意：CSP 中的 `script-src 'unsafe-inline'` 是因为 Astro 把本站约 4KB 的交互脚本直接内联进 HTML；如果后续脚本改为外链文件，可去掉该值收紧策略。
 
 ## 文档
 

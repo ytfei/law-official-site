@@ -1,0 +1,8 @@
+{
+  // Cloudflare Pages 项目配置，供 `wrangler pages deploy` / `wrangler pages dev` 读取。
+  // TODO(上线前): 确认 name 与 Cloudflare 控制台中的 Pages 项目名一致（决定 *.pages.dev 子域名）。
+  // 静态站无 Functions；接入边缘函数时才需要 compatibility_date 生效的运行时特性。
+  "name": "law-official-site",
+  "compatibility_date": "2026-12-13",
+  "pages_build_output_dir": "dist",
+}
